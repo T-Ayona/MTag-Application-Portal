@@ -17,7 +17,6 @@ Many citizens spend hours standing in queues before getting their turn.
 <p align="center">
   <img src="Screenshot 2026-03-13 132836.png" width="700">
 </p>
-```
 
 
 💡 The Solution
