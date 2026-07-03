@@ -53,36 +53,45 @@ With this system, users can:
 <p align="center">
   <img src="./screen shots mtag/Screenshot 2026-07-02 041247.png" width="700">
 </p>
-
+<p align="center">
+  <img src="./screen shots mtag/Screenshot 2026-07-02 050140.png" width="700">
+</p>
 
 ### 📊 User Dashboard
 * Central hub for users.
 * Displays all vehicles registered or applied for an M-Tag.
 
 <p align="center">
-  <img src="./user-dashboard.png" width="700">
+  <img src="./screen shots mtag/Screenshot 2026-07-02 040843.png" width="700">
 </p>
+<p align="center">
+  <img src="./screen shots mtag/Screenshot 2026-07-02 041619.png" width="700">
+</p>
+
+
 
 ### 🧮 M-Tag Trip Calculator
 * Calculates toll costs for single and round trips.
 * **Adventure Trip Feature:** Calculates total toll costs for multiple destinations.
 
 <p align="center">
-  <img src="./trip-calculator.png" width="700">
+  <img src="./screen shots mtag/Screenshot 2026-07-02 050333.png" width="700">
 </p>
-
+<p align="center">
+  <img src="./screen shots mtag/Screenshot 2026-07-02 041809.png" width="700">
+</p>
 ### 🏷️ M-Tag Application Instructions
 * Provides clear, visual instructions on how to properly apply the M-Tag sticker to the vehicle's windscreen.
 
 <p align="center">
-  <img src="./instructions.png" width="700">
+  <img src="./screen shots mtag/Screenshot 2026-07-02 050248.png" width="700">
 </p>
 
 ### 💳 Recharge Wallet
 * Allows users to conveniently recharge their M-Tag wallet balance online through the app.
 
 <p align="center">
-  <img src="./recharge-wallet.png" width="700">
+  <img src="./screen shots mtag/Screenshot 2026-07-02 041919.png" width="700">
 </p>
 
 ### 📜 History & Export
@@ -90,7 +99,7 @@ With this system, users can:
 * Ability to export transaction data directly to an Excel file.
 
 <p align="center">
-  <img src="./history.png" width="700">
+  <img src="./screen shots mtag/Screenshot 2026-07-02 050014.png" width="700">
 </p>
 
 ### 🚗 Add Vehicle (AI & OCR Verification)
@@ -99,8 +108,9 @@ With this system, users can:
 * **Gemini Vision API:** Upload photos of the physical Engine and Chassis numbers. The AI ensures the numbers are engraved on metal (preventing paper fakes) and match the registered data.
 
 <p align="center">
-  <img src="./add-vehicle.png" width="700">
+  <img src="./screen shots mtag/apply now.png" width="700">
 </p>
+
 
 ### 📝 Apply for M-Tag
 * Upload CNIC images (OCR verifies visibility, checks authenticity, and rejects fake/random images).
@@ -109,7 +119,7 @@ With this system, users can:
   * **Booth Pickup:** Collect it directly from the toll plaza.
 
 <p align="center">
-  <img src="./apply-mtag.png" width="700">
+  <img src="./screen shots mtag/Screenshot 2026-07-02 042406.png" width="700">
 </p>
 
 ### 📧 Email Notifications
@@ -117,39 +127,51 @@ With this system, users can:
 * Follow-up emails are sent when an application is either approved or rejected.
 
 <p align="center">
-  <img src="./emails.png" width="700">
+  <img src="./screen shots mtag/Screenshot 2026-07-02 045335.png" width="700">
 </p>
 
 ### 👁️ High Visibility Mode
 * Accessibility feature for users struggling with glassmorphism UI.
-* Turns transparent/glass boxes into solid colors for better readability.
+* Turns all transparent/glass boxes into solid colors for better readability.
 
 <p align="center">
-  <img src="./high-visibility.png" width="700">
+  <img src="./screen shots mtag/Screenshot 2026-07-02 041437.png" width="700">
 </p>
 
 ### 📄 View Application
 * Check the current status of the M-Tag application.
 * Print a final receipt containing the generated M-Tag ID once approved.
-
 <p align="center">
-  <img src="./view-application.png" width="700">
+  <img src="./screen shots mtag/Screenshot 2026-07-02 042521.png" width="700">
 </p>
-
+<p align="center">
+  <img src="./screen shots mtag/remove 1.png" width="700">
+</p>   
+<p align="center">
+  <img src="./screen shots mtag/Screenshot 2026-07-02 043120.png" width="700">
+</p>
 ### 🗺️ Booth Maps
 * Integrated maps to search locations and find the nearest physical M-Tag booths.
 
 <p align="center">
-  <img src="./maps.png" width="700">
+  <img src="./screen shots mtag/Screenshot 2026-07-02 043215.png" width="700">
 </p>
 
-### ℹ️ About Us, Contact Us & Complaints
+### ℹ️ About Us, Contact Us, Complaints & Help
 * Dedicated pages to learn about the system, get in touch, or report issues/complaints.
 
 <p align="center">
-  <img src="./contact-complaints.png" width="700">
+  <img src="./screen shots mtag/Screenshot 2026-07-02 043258.png" width="700">
 </p>
-
+<p align="center">
+  <img src="./screen shots mtag/Screenshot 2026-07-02 043328.png" width="700">
+</p>
+<p align="center">
+  <img src="./screen shots mtag/Screenshot 2026-07-02 043409.png" width="700">
+</p>
+<p align="center">
+  <img src="./screen shots mtag/Screenshot 2026-07-02 041522.png" width="700">
+</p>
 ---
 
 ## 🛡️ Admin Features
@@ -159,35 +181,36 @@ With this system, users can:
 * Approve applications or reject them (requires adding a short note explaining the rejection reason).
 
 <p align="center">
-  <img src="./admin-dashboard.png" width="700">
+  <img src="./screen shots mtag/Screenshot 2026-07-02 045502.png" width="700">
 </p>
-
+<p align="center">
+  <img src="./screen shots mtag/Screenshot 2026-07-02 045620.png" width="700">
+</p>
 ### 💬 Complaints & Queries
 * Admin can view all user-submitted complaints and mark them as "Resolved".
-
 <p align="center">
-  <img src="./admin-complaints.png" width="700">
+  <img src="./screen shots mtag/Screenshot 2026-07-02 045537.png" width="700">
 </p>
 
 ### 📰 Manage News
 * Admin can upload new announcements or delete outdated news from the system.
 
 <p align="center">
-  <img src="./admin-news.png" width="700">
+  <img src="./screen shots mtag/Screenshot 2026-07-02 045826.png" width="700">
 </p>
 
 ### 👥 View Users
 * View all registered users with the authority to delete accounts if necessary.
 
 <p align="center">
-  <img src="./admin-users.png" width="700">
+  <img src="./screen shots mtag/Screenshot 2026-07-02 045747.png" width="700">
 </p>
 
 ### 📈 Analytics
 * Visual dashboard showing total system revenue and data on all registered vehicles.
 
 <p align="center">
-  <img src="./admin-analytics.png" width="700">
+  <img src="./screen shots mtag/Screenshot 2026-07-02 045850.png" width="700">
 </p>
 
 ### 🛂 Toll Scanner (RFID Simulator)
@@ -195,5 +218,5 @@ With this system, users can:
 * *Note: In a real-world scenario, this process is handled automatically via RFID cameras at the toll plaza.*
 
 <p align="center">
-  <img src="./toll-scanner.png" width="700">
+  <img src="./screen shots mtag/Screenshot 2026-07-02 045934.png" width="700">
 </p>
