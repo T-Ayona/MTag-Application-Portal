@@ -47,9 +47,8 @@ With this system, users can:
 * Displays the latest news and announcements.
 * Shows user notifications (e.g., application approvals, complaints).
 * Features a custom AI Chatbot designed specifically for M-Tag application assistance.
-
 <p align="center">
-  <img src="./Screenshot 2026-07-02 041129.png" width="700">
+  <img src="./screen shots mtag/Screenshot 2026-07-02 041129.png" width="700">
 </p>
 
 ### 📊 User Dashboard
