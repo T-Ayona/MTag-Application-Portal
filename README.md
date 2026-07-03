@@ -14,7 +14,7 @@ Currently, people have to visit physical motorway booths to get an M-Tag. This c
 *Many citizens spend hours standing in queues before getting their turn.*
 
 <p align="center">
-  <img src="./Screenshot 2026-03-13 132836.png" width="700">
+  <img src="./Screenshot 2026-03-13 132836.png" width="600">
 </p>
 
 ## 💡 The Solution
