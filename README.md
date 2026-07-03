@@ -50,6 +50,10 @@ With this system, users can:
 <p align="center">
   <img src="./screen shots mtag/Screenshot 2026-07-02 041129.png" width="700">
 </p>
+<p align="center">
+  <img src="./screen shots mtag/Screenshot 2026-07-02 041247.png" width="700">
+</p>
+
 
 ### 📊 User Dashboard
 * Central hub for users.
