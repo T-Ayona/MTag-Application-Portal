@@ -15,7 +15,7 @@ Extra travel just for registration
 Many citizens spend hours standing in queues before getting their turn.
 ```html
 <p align="center">
-  <img src="" width="700">
+  <img src="Screenshot 2026-03-13 132836.png" width="700">
 </p>
 ```
 
