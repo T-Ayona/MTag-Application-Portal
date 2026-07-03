@@ -1,0 +1,200 @@
+﻿@{
+    Layout = "_Layout";
+}
+
+@section Styles {
+    <style>
+        #particleCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 600px;
+            height: 600px;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .glass-wrapper {
+            background: linear-gradient(rgba(0,212,255,0.1), rgba(0,0,0,0.5)), url('/images/bb.jpg') no-repeat center center fixed;
+            background-size: cover;
+            height: calc(100vh - 56px);
+            width: 100%;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .glass-panel {
+            background: rgba(255,255,255,0.08) !important;
+            backdrop-filter: blur(25px) saturate(180%) !important;
+            border: 1px solid rgba(255,255,255,0.2) !important;
+            border-radius: 25px;
+            padding: 40px;
+            color: white;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .about-img-container {
+            height: 450px;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 20px;
+            border: 1px solid rgba(0,212,255,0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+        }
+
+            .about-img-container video {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.5s ease;
+            }
+
+            .about-img-container:hover video {
+                transform: scale(1.05);
+            }
+
+        .highlight-teal {
+            color: #00d4ff;
+            font-weight: bold;
+            text-shadow: 0 0 12px rgba(0,212,255,0.4);
+        }
+
+        .dev-box {
+            background: rgba(0,0,0,0.4);
+            border-left: 4px solid #00d4ff;
+            border-radius: 0 15px 15px 0;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .btn-teal-glass {
+            background: linear-gradient(135deg, #0891b2, #00d4ff);
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 12px 30px;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+            .btn-teal-glass:hover {
+                box-shadow: 0 0 20px rgba(0,212,255,0.6);
+                transform: translateY(-3px);
+            }
+    </style>
+}
+
+<div class="glass-wrapper">
+    <div class="container-fluid px-5">
+        <div class="row g-5 align-items-stretch">
+            <div class="col-lg-5">
+                <div class="glass-panel shadow-lg">
+                    <h1 class="display-5 fw-bold mb-3 highlight-teal">Our Vision</h1>
+                    <p class="fs-6 opacity-90 mb-4">
+                        The <span class="highlight-teal">M-Tag Management System</span> represents the future of motorway travel—a seamless,
+                        digital-first approach to transportation infrastructure.
+                    </p>
+                    <div class="dev-box">
+                        <h5 class="fw-bold text-white mb-2">Developed By</h5>
+                        <p class="small mb-0 opacity-90">
+                            This portal is the brainchild of <span class="highlight-teal">Abdullah Irfan</span>.
+                            As a Computer Science student, Abdullah recognized the critical inefficiencies at
+                            toll plazas and engineered this solution to bridge the gap between
+                            legacy systems and modern automation.
+                        </p>
+                    </div>
+                    <div class="mt-4">
+                        <a asp-controller="Home" asp-action="ContactUs" class="btn btn-teal-glass me-3">Contact Support</a>
+                        <a asp-controller="User" asp-action="Dashboard" class="btn btn-outline-light px-4" style="border-radius:12px;">Dashboard</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="glass-panel shadow-lg" style="background:rgba(0,0,0,0.2) !important;">
+                    <h2 class="fw-bold mb-4 highlight-teal">Modern Infrastructure</h2>
+                    <div class="about-img-container">
+                        <video autoplay muted loop playsinline>
+                            <source src="~/images/zzvid2.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="p-3 rounded-3" style="background:rgba(255,255,255,0.05);">
+                                <h6 class="fw-bold mb-1"><i class="bi bi-cpu-fill text-info"></i> Tech Stack</h6>
+                                <p class="small mb-0 opacity-75">ASP.NET Core MVC, C#, SQL Server, EF Core</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 rounded-3" style="background:rgba(255,255,255,0.05);">
+                                <h6 class="fw-bold mb-1"><i class="bi bi-graph-up text-info"></i> Scalability</h6>
+                                <p class="small mb-0 opacity-75">Enterprise Grade Architecture</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <canvas id="particleCanvas"></canvas>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const canvas = document.getElementById("particleCanvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            canvas.width = 600; canvas.height = 600;
+            let particles = [];
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.vx = (Math.random() - 0.5) * 1.2;
+                    this.vy = (Math.random() - 0.5) * 1.2;
+                    this.radius = Math.random() * 2 + 1;
+                }
+                update() {
+                    this.x += this.vx; this.y += this.vy;
+                    if (this.x < 0 || this.x > canvas.width) this.vx = -this.vx;
+                    if (this.y < 0 || this.y > canvas.height) this.vy = -this.vy;
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = "rgba(0,212,255,0.25)"; ctx.fill();
+                }
+            }
+            for (let i = 0; i < 40; i++) particles.push(new Particle());
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < particles.length; i++) {
+                    particles[i].update(); particles[i].draw();
+                    for (let j = i + 1; j < particles.length; j++) {
+                        let dx = particles[i].x - particles[j].x;
+                        let dy = particles[i].y - particles[j].y;
+                        let dist = Math.sqrt(dx*dx + dy*dy);
+                        if (dist < 130) {
+                            ctx.beginPath();
+                            let alpha = 0.35 - (dist / 130) * 0.35;
+                            let g = ctx.createLinearGradient(particles[i].x, particles[i].y, particles[j].x, particles[j].y);
+                            g.addColorStop(0, `rgba(0,212,255,${alpha})`);
+                            g.addColorStop(1, `rgba(180,0,255,${alpha})`);
+                            ctx.strokeStyle = g; ctx.lineWidth = 1;
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(animate);
+            }
+            animate();
+        });
+    </script>
+}

@@ -1,0 +1,267 @@
+﻿@model List<MTagMVC.Models.Application>
+@{
+    Layout = "_Layout";
+}
+
+@section Styles {
+<style>
+    body { background: #ffffff !important; color: #212529 !important; }
+</style>
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-dark mb-0">Verification Queue</h2>
+            <span class="text-muted small">Review payments and issue M-Tags</span>
+        </div>
+        <a asp-controller="Admin" asp-action="Dashboard" class="btn btn-outline-secondary btn-sm">Back to Dashboard</a>
+    </div>
+
+    <div class="row align-items-center mb-4">
+        <div class="col-md-7">
+            <div class="row text-center">
+                <div class="col-md-4">
+                    <div class="p-2" style="background:#ffc107; border-radius:10px; border-left:5px solid #d39e00;">
+                        <small class="text-white d-block fw-bold text-uppercase">Pending</small>
+                        <span class="fw-bold text-white fs-5">@ViewBag.PendingCount</span>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-2" style="background:#198754; border-radius:10px; border-left:5px solid #0f5132;">
+                        <small class="text-white d-block fw-bold text-uppercase">Approved</small>
+                        <span class="fw-bold text-white fs-5">@ViewBag.ApprovedCount</span>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-2" style="background:#dc3545; border-radius:10px; border-left:5px solid #842029;">
+                        <small class="text-white d-block fw-bold text-uppercase">Rejected</small>
+                        <span class="fw-bold text-white fs-5">@ViewBag.RejectedCount</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-5">
+            <div class="p-2 text-center" style="height:180px; background:#343a40; border-radius:10px;">
+                <p class="text-white mb-1" style="font-size:0.8rem;">Application Flow</p>
+                <div style="height:130px; width:130px; margin:0 auto;">
+                    <canvas id="appChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-3 bg-light">
+        <div class="card-body py-2">
+            <form method="get" asp-controller="Admin" asp-action="ManageApplications" class="d-flex align-items-center gap-3">
+                <span class="fw-bold text-muted small text-uppercase">Filter Results:</span>
+                @{
+                    var msf = ViewBag.StatusFilter as string ?? "Pending";
+                }
+                <select name="statusFilter" onchange="this.form.submit()" class="form-select w-25 shadow-sm">
+                    @if (msf == "All")
+                    {
+                        <option value="All" selected>-- All Statuses --</option>
+                    }
+                    else
+                    {
+                        <option value="All">-- All Statuses --</option>
+                    }
+
+                    @if (msf == "Pending")
+                    {
+                        <option value="Pending" selected>Pending Only</option>
+                    }
+                    else
+                    {
+                        <option value="Pending">Pending Only</option>
+                    }
+
+                    @if (msf == "Approved")
+                    {
+                        <option value="Approved" selected>Approved Only</option>
+                    }
+                    else
+                    {
+                        <option value="Approved">Approved Only</option>
+                    }
+
+                    @if (msf == "Rejected")
+                    {
+                        <option value="Rejected" selected>Rejected Only</option>
+                    }
+                    else
+                    {
+                        <option value="Rejected">Rejected Only</option>
+                    }
+                </select>
+                <input type="text" name="search" value="@ViewBag.Search" class="form-control w-25 shadow-sm" placeholder="Search name or plate..." />
+                <button type="submit" class="btn btn-primary btn-sm">Search</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>CNIC</th>
+                                <th>Applicant</th>
+                                <th>Plate #</th>
+                                <th>City</th>
+                                <th>Contact & Method</th>
+                                <th>Address</th>
+                                <th>Payment TID</th>
+                                <th>Decision</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var app in Model)
+                            {
+                                <tr>
+                                    <td class="small text-muted">@app.ApplicationID</td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(app.CNICImagePath))
+                                        {
+                                            <img src="@app.CNICImagePath.Replace("~/", "/")"
+                                                 class="img-thumbnail"
+                                                 style="width:60px; height:40px; object-fit:cover; cursor:pointer;"
+                                                 onclick="showFullImage(this.src, '@app.User?.FullName')" />
+                                        }
+                                    </td>
+                                    <td class="fw-bold">@app.User?.FullName</td>
+                                    <td>@app.Vehicle?.VehicleNumber</td>
+                                    <td>@app.Vehicle?.RegCity</td>
+                                    <td>
+                                        <div class="small">
+                                            <i class="bi bi-phone"></i> @app.User?.PhoneNumber<br />
+                                            <span class="badge @(app.User?.DeliveryOption == "Delivery" ? "bg-warning text-dark" : "bg-info text-dark")">
+                                                @(app.User?.DeliveryOption ?? "Pickup")
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="small text-muted">
+                                            @(string.IsNullOrEmpty(app.DeliveryAddress) ? "Pickup at Center" : app.DeliveryAddress)
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-light text-dark border">@app.TransactionID</span>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center flex-wrap gap-1">
+                                            <a asp-controller="User" asp-action="ViewApplicationDetails"
+                                               asp-route-appId="@app.ApplicationID"
+                                               class="btn btn-info btn-sm">View Detail</a>
+
+                                            @if (app.Status == "Pending")
+                                            {
+                                                <form method="post" asp-controller="Admin" asp-action="UpdateApplicationStatus" style="margin:0; display:inline;">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="appId" value="@app.ApplicationID" />
+                                                    <input type="hidden" name="status" value="Approved" />
+                                                    <button type="submit" class="btn btn-sm btn-success">Approve</button>
+                                                </form>
+                                                <button type="button" class="btn btn-sm btn-outline-danger"
+                                                        onclick="showRejectModal(@app.ApplicationID)">Reject</button>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge @(app.Status == "Approved" ? "bg-success" : "bg-danger")">@app.Status</span>
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="p-5 text-center text-muted">
+                    <h5 class="fw-bold">No Records Found</h5>
+                    <p class="mb-0">There are no applications matching the selected criteria.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="cnicModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title" id="cnicModalTitle">CNIC Verification</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center bg-secondary">
+                <img id="cnicModalImg" src="" class="img-fluid rounded shadow" style="max-height:80vh;" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="rejectModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title">Reject Application</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" asp-controller="Admin" asp-action="UpdateApplicationStatus">
+                @Html.AntiForgeryToken()
+                <div class="modal-body">
+                    <input type="hidden" name="status" value="Rejected" />
+                    <input type="hidden" name="appId" id="rejectAppId" value="" />
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Reason for Rejection</label>
+                        <textarea name="rejectReason" rows="3" class="form-control" placeholder="Provide a reason..." required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-danger">Confirm Reject</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    function showFullImage(src, name) {
+        document.getElementById('cnicModalImg').src = src;
+        document.getElementById('cnicModalTitle').innerText = "CNIC Document: " + name;
+        new bootstrap.Modal(document.getElementById('cnicModal')).show();
+    }
+    function showRejectModal(appId) {
+        document.getElementById('rejectAppId').value = appId;
+        new bootstrap.Modal(document.getElementById('rejectModal')).show();
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+        var ctx = document.getElementById('appChart');
+        if (!ctx) return;
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Pending', 'Approved', 'Rejected'],
+                datasets: [{
+                    data: [@ViewBag.PendingCount, @ViewBag.ApprovedCount, @ViewBag.RejectedCount],
+                    backgroundColor: ['#ffc107', '#198754', '#dc3545'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { display: false } }
+            }
+        });
+    });
+</script>
+}

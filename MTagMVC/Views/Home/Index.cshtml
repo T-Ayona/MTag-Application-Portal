@@ -1,0 +1,553 @@
+﻿@model List<MTagMVC.Models.News>
+@{
+    Layout = "_Layout";
+}
+
+@section Styles {
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        #particleCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 600px;
+            height: 600px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .news-btn-wrapper {
+            position: absolute;
+            top: 35px;
+            right: 30px;
+            z-index: 100;
+        }
+
+        .ai-brain-wrapper {
+            position: absolute;
+            top: 115px;
+            right: 40px;
+            z-index: 99;
+            pointer-events: none;
+        }
+
+        .ai-brain-image {
+            width: 290px;
+            opacity: 0.1;
+            filter: drop-shadow(0 0 15px rgba(0, 212, 255, 0.3));
+            animation: float-brain 5s ease-in-out infinite;
+        }
+
+        @@keyframes float-brain {
+            0% {
+                transform: translateY(0px) scale(1);
+                opacity: 0.55;
+            }
+
+            50% {
+                transform: translateY(-10px) scale(1.05);
+                opacity: 0.85;
+                filter: drop-shadow(0 0 25px rgba(0, 212, 255, 0.5));
+            }
+
+            100% {
+                transform: translateY(0px) scale(1);
+                opacity: 0.55;
+            }
+        }
+
+        @@keyframes bold-attention {
+            0% {
+                transform: scale(1);
+            }
+
+            10% {
+                transform: scale(1.15) rotate(-2deg);
+                box-shadow: 0 0 25px rgba(0,212,255,0.8);
+            }
+
+            20% {
+                transform: scale(1.15) rotate(2deg);
+            }
+
+            30% {
+                transform: scale(1.15) rotate(-2deg);
+            }
+
+            40% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .news-glow-button {
+            background: rgba(0,212,255,0.1);
+            backdrop-filter: blur(35px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid #00d4ff;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            animation: bold-attention 1.5s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+            .news-glow-button:hover {
+                animation-play-state: paused;
+                background: rgba(0,212,255,0.4);
+                box-shadow: 0 0 30px rgba(0,212,255,1);
+                transform: scale(1.1);
+            }
+
+        .news-modal-overlay {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .news-modal-content {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(25px);
+            margin: 10% auto;
+            padding: 25px;
+            width: 420px;
+            border-radius: 24px;
+            color: white;
+            max-height: 60vh;
+            overflow-y: auto;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+            .news-modal-content::-webkit-scrollbar {
+                width: 5px;
+            }
+
+            .news-modal-content::-webkit-scrollbar-track {
+                background: transparent;
+            }
+
+            .news-modal-content::-webkit-scrollbar-thumb {
+                background: rgba(0,212,255,0.3);
+                border-radius: 10px;
+            }
+
+        .news-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0,212,255,0.3);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .news-item {
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+            .news-item:last-child {
+                border-bottom: none;
+            }
+
+            .news-item h4 {
+                color: #00d4ff;
+                margin: 0 0 5px 0;
+                font-size: 1.1rem;
+            }
+
+            .news-item small {
+                color: rgba(255,255,255,0.4);
+                font-size: 0.75rem;
+                text-transform: uppercase;
+            }
+
+            .news-item p {
+                margin: 10px 0 0 0;
+                font-size: 0.9rem;
+                line-height: 1.6;
+                color: rgba(255,255,255,0.8);
+            }
+
+        .close-news {
+            cursor: pointer;
+            font-size: 26px;
+            color: #fff;
+            transition: 0.2s;
+        }
+
+            .close-news:hover {
+                color: #ff4d4d;
+            }
+
+        .hero-bg-logo {
+            position: absolute;
+            top: 38%;
+            left: 50%;
+            transform: translate(calc(-50% - 480px), -50%);
+            width: 240px;
+            z-index: 3;
+            opacity: 0.85;
+            pointer-events: none;
+        }
+
+        .m-brand-gradient {
+            background: linear-gradient(135deg, #00facd 0%, #00bfa5 50%, #00d4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            font-weight: 900;
+            filter: drop-shadow(0 0 8px rgba(0,212,255,0.25));
+            transition: filter 0.3s ease;
+        }
+
+            .m-brand-gradient:hover {
+                filter: drop-shadow(0 0 12px rgba(0,250,205,0.35));
+            }
+
+        .home-viewport {
+            position: relative;
+            height: calc(100vh - 65px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 0 40px;
+            text-align: center;
+            background-color: #000;
+            overflow: hidden;
+        }
+
+        #bgVideo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: 0;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Same starting color, but black takes over at 40% down instead of the very bottom */
+            background: linear-gradient(rgba(0, 212, 255, 0.20) 0%, rgba(0, 0, 0, 0.85) 50%, rgb(0, 0, 0) 100%);
+            z-index: 1;
+        }
+
+        .content-on-top {
+            position: relative;
+            z-index: 4;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 900;
+            letter-spacing: 10px;
+            color: #ffffff;
+            text-shadow: 0 0 30px rgba(0,212,255,0.4);
+            margin-bottom: 5px;
+        }
+
+        .hero-subtitle {
+            color: #00d4ff;
+            font-size: 1rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        @@keyframes breathing-blink {
+            0% {
+                box-shadow: 0 0 10px rgba(0,212,255,0.2);
+                border-color: rgba(0,212,255,0.4);
+                background: rgba(0,212,255,0.1);
+            }
+
+            50% {
+                box-shadow: 0 0 25px rgba(0,212,255,0.7);
+                border-color: rgba(255,255,255,0.8);
+                background: rgba(0,212,255,0.25);
+            }
+
+            100% {
+                box-shadow: 0 0 10px rgba(0,212,255,0.2);
+                border-color: rgba(0,212,255,0.4);
+                background: rgba(0,212,255,0.1);
+            }
+        }
+
+        .btn-glass-blue {
+            background: linear-gradient(135deg, rgba(0,212,255,0.2), rgba(0,212,255,0.1));
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(0,212,255,0.5);
+            color: #00d4ff !important;
+            padding: 14px 45px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+            animation: breathing-blink 2s infinite ease-in-out;
+        }
+
+            .btn-glass-blue:hover {
+                background: rgba(0,212,255,0.4);
+                box-shadow: 0 0 35px rgba(0,212,255,0.9);
+                transform: scale(1.05);
+                border-color: #ffffff;
+                animation-play-state: paused;
+            }
+
+        .feature-container {
+            display: grid;
+            grid-template-columns: repeat(5,1fr);
+            gap: 15px;
+            width: 100%;
+            max-width: 1400px;
+            margin-top: 60px;
+        }
+
+        .glass-feature-box {
+            background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(255,255,255,0.03));
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 25px 15px;
+            transition: 0.3s;
+            height: 100%;
+        }
+
+            .glass-feature-box:hover {
+                background: linear-gradient(135deg, rgba(0,212,255,0.25), rgba(255,255,255,0.05));
+                border-color: rgba(0,212,255,0.5);
+                transform: translateY(-8px);
+            }
+
+        .feature-icon-circle {
+            background: rgba(0,212,255,0.15);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px auto;
+            color: #00d4ff;
+            font-size: 1.2rem;
+            border: 1px solid rgba(0,212,255,0.3);
+        }
+
+        .feature-box-title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .feature-box-text {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.4;
+            margin: 0;
+        }
+    </style>
+}
+
+<div class="home-viewport">
+
+    <div class="news-btn-wrapper">
+        <button type="button" class="news-glow-button" onclick="toggleNewsModal()">
+            <i class="bi bi-megaphone-fill"></i> Latest News
+        </button>
+    </div>
+
+    <div class="ai-brain-wrapper">
+        <img src="~/Images/yy.png" alt="Digital AI Brain" class="ai-brain-image" />
+    </div>
+
+    <div id="newsModal" class="news-modal-overlay">
+        <div class="news-modal-content">
+            <div class="news-modal-header">
+                <h3 style="margin:0; color:#00d4ff; letter-spacing:2px;"><i class="bi bi-newspaper me-2"></i>UPDATES</h3>
+                <span class="close-news" onclick="toggleNewsModal()">&times;</span>
+            </div>
+            <div class="news-modal-body">
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var item in Model)
+                    {
+                        <div class="news-item">
+                            <h4>@item.NewsTitle</h4>
+                            <small>@item.DatePosted.ToString("dd MMM yyyy")</small>
+                            <p>@item.NewsContent</p>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p style="color:rgba(255,255,255,0.6); text-align:center;">No news updates available.</p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <video autoplay muted loop playsinline id="bgVideo">
+        <source src="~/images/fideo.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+
+    <canvas id="particleCanvas"></canvas>
+    <img src="~/images/ii.png" alt="M-Tag Logo" class="hero-bg-logo" />
+
+    <div class="content-on-top">
+        <div>
+            <p class="hero-subtitle">   </p>
+            <h1 class="hero-title" style="font-family: 'Montserrat', Arial, sans-serif; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;">
+                <span class="m-brand-gradient">M</span>-TAG PORTAL
+            </h1>
+            <p class="text-white-50 fs-5 mb-5">Seamless motorway passage with integrated digital tracking.</p>
+
+            @if (Context.Session.GetString("role") != null)
+            {
+                <a asp-controller="User" asp-action="Dashboard" class="btn-glass-blue">Go to Dashboard</a>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login" class="btn-glass-blue">Apply for your M-Tag</a>
+            }
+        </div>
+
+        <div class="feature-container">
+            <div class="glass-feature-box">
+                <div class="feature-icon-circle"><i class="bi bi-pencil-square"></i></div>
+                <h6 class="feature-box-title">Easy Application</h6>
+                <p class="feature-box-text">A streamlined digital process designed for user convenience.</p>
+            </div>
+            <div class="glass-feature-box">
+                <div class="feature-icon-circle"><i class="bi bi-credit-card"></i></div>
+                <h6 class="feature-box-title">Online Payments</h6>
+                <p class="feature-box-text">Instant account recharge via secure bank-integrated portals.</p>
+            </div>
+            <div class="glass-feature-box">
+                <div class="feature-icon-circle"><i class="bi bi-box-seam"></i></div>
+                <h6 class="feature-box-title">1-Week Delivery</h6>
+                <p class="feature-box-text">Physical M-Tag stickers delivered to your home within 7 days.</p>
+            </div>
+            <div class="glass-feature-box">
+                <div class="feature-icon-circle"><i class="bi bi-shield-lock"></i></div>
+                <h6 class="feature-box-title">Secure Access</h6>
+                <p class="feature-box-text">Data protection and transaction monitoring you can trust.</p>
+            </div>
+            <div class="glass-feature-box">
+                <div class="feature-icon-circle"><i class="bi bi-lightning-charge"></i></div>
+                <h6 class="feature-box-title">Quick Activation</h6>
+                <p class="feature-box-text">24-hour verification turnaround for all new registrations.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function toggleNewsModal() {
+            var modal = document.getElementById("newsModal");
+            modal.style.display = (modal.style.display === "block") ? "none" : "block";
+        }
+        window.onclick = function(e) {
+            var modal = document.getElementById("newsModal");
+            if (e.target == modal) modal.style.display = "none";
+        }
+        document.addEventListener("DOMContentLoaded", function () {
+            const canvas = document.getElementById("particleCanvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            canvas.width = 600; canvas.height = 600;
+            let particles = [];
+            const count = 45;
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.vx = (Math.random() - 0.5) * 1.5;
+                    this.vy = (Math.random() - 0.5) * 1.5;
+                    this.radius = Math.random() * 2 + 1.5;
+                }
+                update() {
+                    this.x += this.vx; this.y += this.vy;
+                    if (this.x < 0 || this.x > canvas.width) this.vx = -this.vx;
+                    if (this.y < 0 || this.y > canvas.height) this.vy = -this.vy;
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = "rgba(0,212,255,0.25)"; ctx.fill();
+                }
+            }
+            for (let i = 0; i < count; i++) particles.push(new Particle());
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < particles.length; i++) {
+                    particles[i].update(); particles[i].draw();
+                    for (let j = i + 1; j < particles.length; j++) {
+                        let dx = particles[i].x - particles[j].x;
+                        let dy = particles[i].y - particles[j].y;
+                        let dist = Math.sqrt(dx*dx + dy*dy);
+                        if (dist < 130) {
+                            ctx.beginPath();
+                            let alpha = 0.35 - (dist / 130) * 0.35;
+                            let g = ctx.createLinearGradient(particles[i].x, particles[i].y, particles[j].x, particles[j].y);
+                            g.addColorStop(0, `rgba(0,212,255,${alpha})`);
+                            g.addColorStop(1, `rgba(180,0,255,${alpha})`);
+                            ctx.strokeStyle = g; ctx.lineWidth = 1.0;
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(animate);
+            }
+            animate();
+        });
+    </script>
+}

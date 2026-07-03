@@ -1,0 +1,173 @@
+﻿@model MTagMVC.Models.DTOs.LoginDto
+@{
+    Layout = "_Layout";
+}
+
+@section Styles {
+    <style>
+        .login-page-wrapper {
+            background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('/images/gg.jpg') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .login-card {
+            background: rgba(255,255,255,0.1) !important;
+            backdrop-filter: blur(25px) saturate(180%) !important;
+            -webkit-backdrop-filter: blur(25px) saturate(180%) !important;
+            border: 1px solid rgba(255,255,255,0.2) !important;
+            border-radius: 20px !important;
+            transition: transform 0.3s ease;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5) !important;
+        }
+
+            .login-card:hover {
+                transform: translateY(-5px);
+            }
+
+            .login-card h2, .login-card p, .login-card label, .login-card span {
+                color: #ffffff !important;
+                text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            }
+
+        input[type="text"].glass-input,
+        input[type="password"].glass-input,
+        .input-group-text.toggle-password {
+            background: rgba(0,0,0,0.4) !important;
+            background-color: rgba(0,0,0,0.4) !important;
+            border: 1px solid rgba(255,255,255,0.15) !important;
+            color: white !important;
+            backdrop-filter: blur(10px) !important;
+            -webkit-backdrop-filter: blur(10px) !important;
+            box-shadow: none !important;
+            outline: none !important;
+        }
+
+            input[type="text"].glass-input:focus,
+            input[type="password"].glass-input:focus {
+                background-color: rgba(0,0,0,0.6) !important;
+                color: white !important;
+                border-color: #0891b2 !important;
+                box-shadow: 0 0 10px rgba(8,145,178,0.5) !important;
+            }
+
+        input:-webkit-autofill, input:-webkit-autofill:hover,
+        input:-webkit-autofill:focus {
+            -webkit-text-fill-color: white !important;
+            -webkit-box-shadow: 0 0 0px 1000px rgba(0,0,0,0.8) inset !important;
+            transition: background-color 5000s ease-in-out 0s;
+        }
+
+        .btn-m-tag-gradient {
+            background: linear-gradient(135deg, #164e63 0%, #0891b2 100%) !important;
+            border: none !important;
+            color: white !important;
+            font-weight: 700 !important;
+            border-radius: 10px !important;
+            transition: all 0.3s ease;
+            text-transform: none !important;
+        }
+
+            .btn-m-tag-gradient:hover {
+                filter: brightness(1.2);
+                box-shadow: 0 0 20px rgba(8,145,178,0.6);
+            }
+
+        .toggle-password {
+            cursor: pointer;
+            background: rgba(0,0,0,0.3) !important;
+            border: 1px solid rgba(255,255,255,0.1) !important;
+            border-left: none !important;
+            color: white !important;
+        }
+
+        .password-input {
+            border-right: none !important;
+        }
+
+        hr {
+            border-top: 1px solid rgba(255,255,255,0.2) !important;
+            opacity: 1;
+        }
+    </style>
+}
+
+<div class="login-page-wrapper">
+    <div class="container">
+        <div class="row justify-content-center align-items-center">
+            <div class="col-md-5">
+                <div class="card border-0 login-card">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <h2 class="fw-bold">Welcome Back</h2>
+                            <p class="small opacity-75">Please enter your credentials to access the M-Tag Portal</p>
+                        </div>
+
+                        <form method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="loginType" id="loginTypeInput" value="user" />
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold small text-uppercase">Email Address</label>
+                                <input type="text" name="dto.Email" class="form-control glass-input shadow-sm" placeholder="email@example.com" />
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold small text-uppercase">Password</label>
+                                <div class="input-group shadow-sm">
+                                    <input type="password" name="dto.Password" id="passInput" class="form-control glass-input password-input" placeholder="••••••••" />
+                                    <span class="input-group-text toggle-password" id="btnTogglePass">
+                                        <i class="bi bi-eye" id="eyeIcon"></i>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-m-tag-gradient w-100 py-2 shadow-sm mb-3">Login as User</button>
+
+                            <div class="text-center">
+                                <div class="d-flex align-items-center my-3">
+                                    <hr class="flex-grow-1">
+                                    <span class="mx-2 small text-uppercase">Administration</span>
+                                    <hr class="flex-grow-1">
+                                </div>
+                                <button type="button" onclick="submitAsAdmin()"
+                                        class="btn btn-outline-danger btn-sm w-100 py-2 fw-bold border-0 shadow-none text-white">
+                                    <i class="bi bi-shield-lock me-2"></i>Access Admin Panel
+                                </button>
+                            </div>
+
+                            <div class="text-center mt-4 pt-2 border-top" style="border-color:rgba(255,255,255,0.1) !important;">
+                                <p class="mb-0 small">
+                                    Don't have an account?
+                                    <a asp-controller="Account" asp-action="Register" class="fw-bold text-decoration-none" style="color:#00d4ff;">Register Now</a>
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('btnTogglePass').addEventListener('click', function () {
+            const p = document.getElementById('passInput');
+            const icon = document.getElementById('eyeIcon');
+            if (p.type === "password") {
+                p.type = "text";
+                icon.classList.replace('bi-eye','bi-eye-slash');
+            } else {
+                p.type = "password";
+                icon.classList.replace('bi-eye-slash','bi-eye');
+            }
+        });
+        function submitAsAdmin() {
+            document.getElementById('loginTypeInput').value = 'admin';
+            document.querySelector('form').submit();
+        }
+    </script>
+}

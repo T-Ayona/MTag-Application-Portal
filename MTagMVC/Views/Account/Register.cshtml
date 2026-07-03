@@ -1,0 +1,118 @@
+﻿@model MTagMVC.Models.DTOs.RegisterDto
+@{
+    Layout = "_Layout";
+}
+
+@section Styles {
+    <style>
+        .register-page-wrapper {
+            background: linear-gradient(rgba(8,145,178,0.2), rgba(0,0,0,0.7)), url('/images/bb.jpg') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 0;
+        }
+
+        .glass-card {
+            background: rgba(255,255,255,0.1) !important;
+            backdrop-filter: blur(20px) saturate(160%) !important;
+            -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+            border: 1px solid rgba(255,255,255,0.2) !important;
+            border-radius: 20px !important;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6) !important;
+            color: white !important;
+        }
+
+            .glass-card h2, .glass-card label {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+            }
+
+        input.form-control.glass-input {
+            background: rgba(0,0,0,0.4) !important;
+            background-color: rgba(0,0,0,0.4) !important;
+            border: 1px solid rgba(255,255,255,0.15) !important;
+            color: #ffffff !important;
+            border-radius: 8px !important;
+            backdrop-filter: blur(10px) !important;
+            box-shadow: none !important;
+        }
+
+            input.form-control.glass-input:focus {
+                background-color: rgba(0,0,0,0.6) !important;
+                border-color: #0891b2 !important;
+                color: #fff !important;
+                box-shadow: 0 0 10px rgba(8,145,178,0.4) !important;
+                outline: none !important;
+            }
+
+        input.glass-input:-webkit-autofill,
+        input.glass-input:-webkit-autofill:hover,
+        input.glass-input:-webkit-autofill:focus,
+        input.glass-input:-webkit-autofill:active {
+            -webkit-text-fill-color: white !important;
+            -webkit-box-shadow: 0 0 0px 1000px rgba(0,0,0,0.7) inset !important;
+            transition: background-color 5000s ease-in-out 0s;
+        }
+
+        .glass-input::placeholder {
+            color: rgba(255,255,255,0.4) !important;
+        }
+
+        .btn-m-tag-gradient {
+            background: linear-gradient(135deg, #164e63 0%, #0891b2 100%) !important;
+            border: none !important;
+            color: white !important;
+            font-weight: 700 !important;
+            border-radius: 10px !important;
+            transition: all 0.3s ease;
+        }
+
+            .btn-m-tag-gradient:hover {
+                filter: brightness(1.2);
+                box-shadow: 0 0 15px rgba(8,145,178,0.5);
+            }
+    </style>
+}
+
+<div class="register-page-wrapper">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="card glass-card">
+                    <div class="card-body p-5">
+                        <h2 class="fw-bold text-center mb-4">Create Account</h2>
+                        <form method="post">
+                            @Html.AntiForgeryToken()
+                            <div class="mb-3">
+                                <label class="form-label small text-uppercase fw-bold">Full Name</label>
+                                <input type="text" name="dto.FullName" class="form-control glass-input" placeholder="Enter your full name" />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small text-uppercase fw-bold">Email Address</label>
+                                <input type="text" name="dto.Email" class="form-control glass-input" placeholder="name@example.com" />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small text-uppercase fw-bold">Password</label>
+                                <input type="password" name="dto.Password" class="form-control glass-input" placeholder="Create a password" />
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label small text-uppercase fw-bold">CNIC Number</label>
+                                <input type="text" name="dto.CNIC" class="form-control glass-input" placeholder="12345-6789012-3" />
+                            </div>
+                            <button type="submit" class="btn btn-m-tag-gradient w-100 py-2 fw-bold">Register Now</button>
+                            <div class="text-center mt-4 pt-2 border-top border-white border-opacity-10">
+                                <p class="mb-0 small">
+                                    Already have an account?
+                                    <a asp-controller="Account" asp-action="Login" class="fw-bold text-decoration-none" style="color:#00d4ff;">Login here</a>
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

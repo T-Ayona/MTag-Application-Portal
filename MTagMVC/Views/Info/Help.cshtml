@@ -1,0 +1,169 @@
+﻿@{
+    Layout = "_Layout";
+}
+
+@section Styles {
+    <style>
+        .glass-wrapper {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('/images/gg.jpg') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            width: 100%;
+            padding-top: 60px;
+            padding-bottom: 80px;
+        }
+
+        .glass-accordion {
+            background: rgba(255,255,255,0.08) !important;
+            backdrop-filter: blur(25px) saturate(180%) !important;
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,0.2) !important;
+            border-radius: 20px !important;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5) !important;
+        }
+
+        .accordion-item {
+            background: transparent !important;
+            border-bottom: 1px solid rgba(255,255,255,0.1) !important;
+        }
+
+        .accordion-button {
+            background: rgba(0,0,0,0.3) !important;
+            color: #00d4ff !important;
+            font-weight: bold !important;
+            border: none !important;
+            padding: 20px !important;
+            box-shadow: none !important;
+        }
+
+            .accordion-button:not(.collapsed) {
+                background: rgba(0,212,255,0.1) !important;
+                color: #fff !important;
+            }
+
+            .accordion-button::after {
+                filter: invert(1) brightness(2);
+            }
+
+        .accordion-body {
+            color: rgba(255,255,255,0.85);
+            background: rgba(0,0,0,0.2);
+            line-height: 1.6;
+        }
+
+        .glass-contact-card {
+            background: rgba(255,255,255,0.1) !important;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        .btn-teal-neon {
+            background: linear-gradient(135deg, #0891b2, #00d4ff) !important;
+            border: none !important;
+            color: white !important;
+            font-weight: bold;
+            padding: 12px 30px;
+            border-radius: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+            .btn-teal-neon:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 5px 20px rgba(0,212,255,0.5) !important;
+            }
+
+        .text-info-glow {
+            color: #00d4ff;
+            text-shadow: 0 0 10px rgba(0,212,255,0.5);
+        }
+    </style>
+}
+
+<div class="glass-wrapper">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold text-white mb-2">Frequently Asked Questions</h2>
+                    <p class="text-info-glow small text-uppercase fw-bold">Find quick answers to common questions</p>
+                </div>
+                <div class="accordion glass-accordion" id="faqAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                                How do I apply for a new M-Tag?
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Go to the <strong>Apply M-Tag</strong> tab in your dashboard. You will need to provide your vehicle registration number, upload a clear photo of your CNIC, and enter the payment Transaction ID.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                To whom is the registration fee applied?
+                            </button>
+                        </h2>
+                        <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                The registration fee is a one-time charge for new users. Once your application is approved, your account will be automatically credited with a <strong class="text-info">500 PKR</strong> starting balance.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseNewOne">
+                                Where should I stick my M-Tag sticker?
+                            </button>
+                        </h2>
+                        <div id="collapseNewOne" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                The M-Tag sticker should be placed on the <strong>top center of your car's windshield</strong>, behind the rearview mirror. Ensure the glass is clean and dry before applying to avoid signal issues at toll plazas.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseNewTwo">
+                                What happens if my balance is low?
+                            </button>
+                        </h2>
+                        <div id="collapseNewTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                If your balance falls below <strong>200 PKR</strong>, you will receive a low-balance alert. If your balance is negative, the toll plaza barrier will not open. You can use the <strong>Quick Recharge</strong> page to top up instantly.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                                How long does approval take?
+                            </button>
+                        </h2>
+                        <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Our admin team reviews applications within <strong>24 hours</strong>. You can track the progress in the <strong>My Applications</strong> section of your portal.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-contact-card text-center">
+                    <h5 class="text-white fw-bold">Still have questions?</h5>
+                    <p class="text-white-50 small mb-4">If your issue isn't listed here, please contact our support team directly.</p>
+                    <div class="d-flex justify-content-center gap-3">
+                        <a asp-controller="User" asp-action="RegisterComplaint" class="btn btn-teal-neon">Register a Complaint</a>
+                        <a asp-controller="User" asp-action="Dashboard" class="btn btn-outline-light px-4" style="border-radius:10px;">Dashboard</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,172 @@
+﻿@model List<MTagMVC.Models.WalletTransaction>
+@{
+    Layout = "_Layout";
+}
+
+@section Styles {
+    <style>
+        .glass-header-text {
+            color: #00d4ff;
+            text-shadow: 0 0 15px rgba(0,212,255,0.5);
+            font-weight: 700;
+        }
+
+        .page-bg {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('/images/dfff.jpg') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            padding-top: 50px;
+            padding-bottom: 50px;
+        }
+
+        .glass-table {
+            background: rgba(255,255,255,0.05) !important;
+            backdrop-filter: blur(20px) saturate(160%) !important;
+            border: 1px solid rgba(255,255,255,0.15) !important;
+            border-radius: 15px !important;
+            overflow: hidden;
+            color: white !important;
+        }
+
+            .glass-table th {
+                background: rgba(0,0,0,0.5) !important;
+                color: #00d4ff !important;
+                text-transform: uppercase;
+                font-size: 0.85rem;
+                letter-spacing: 1px;
+                border-bottom: 1px solid rgba(255,255,255,0.1) !important;
+                padding: 15px !important;
+            }
+
+            .glass-table td {
+                background: transparent !important;
+                color: rgba(255,255,255,0.9) !important;
+                border-bottom: 1px solid rgba(255,255,255,0.05) !important;
+                padding: 15px !important;
+                vertical-align: middle;
+            }
+
+            .glass-table tr:hover td {
+                background: rgba(255,255,255,0.08) !important;
+            }
+
+        .glass-no-data {
+            background: rgba(255,255,255,0.07) !important;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1) !important;
+            border-radius: 20px;
+            color: rgba(255,255,255,0.6) !important;
+        }
+
+        .btn-outline-glass {
+            border: 1px solid #00d4ff !important;
+            color: #00d4ff !important;
+            transition: all 0.3s ease;
+        }
+
+            .btn-outline-glass:hover {
+                background: #00d4ff !important;
+                color: #000 !important;
+                box-shadow: 0 0 20px rgba(0,212,255,0.4);
+            }
+
+        /* ── Export button — green tint to distinguish from Back button ── */
+        .btn-export-glass {
+            border: 1px solid #2efc71 !important;
+            color: #2efc71 !important;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 18px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+            .btn-export-glass:hover {
+                background: #2efc71 !important;
+                color: #000 !important;
+                box-shadow: 0 0 20px rgba(46,252,113,0.4);
+            }
+
+        .text-success-glow {
+            color: #2efc71 !important;
+            text-shadow: 0 0 10px rgba(46,252,113,0.3);
+            font-weight: bold;
+        }
+
+        .text-danger-glow {
+            color: #ff4d4d !important;
+            text-shadow: 0 0 10px rgba(255,77,77,0.3);
+            font-weight: bold;
+        }
+    </style>
+}
+
+<div class="page-bg">
+    <div class="container mt-5">
+
+        <!-- ── Header row: Title | Export button | Back button ── -->
+        <div class="d-flex justify-content-between align-items-center mb-5 flex-wrap gap-2">
+            <h2 class="glass-header-text">Transaction History</h2>
+            <div class="d-flex gap-2 align-items-center flex-wrap">
+                @if (Model.Any())
+                {
+                    <!-- Export to Excel button — only visible when there are transactions -->
+                    <a asp-controller="User"
+                       asp-action="ExportTransactionHistory"
+                       class="btn-export-glass">
+                        <i class="bi bi-file-earmark-excel-fill"></i> Export to Excel
+                    </a>
+                }
+                <a asp-controller="User" asp-action="Dashboard" class="btn btn-outline-glass px-4">Back to Dashboard</a>
+            </div>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5 glass-no-data">
+                <i class="bi bi-clock-history" style="font-size:3rem; color:#00d4ff;"></i>
+                <h4 class="mt-3 text-white">No Transactions Found</h4>
+                <p class="mb-0">You haven't made any transactions yet.</p>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive" style="border-radius:15px;">
+                <table class="table glass-table shadow-lg mb-0">
+                    <thead>
+                        <tr>
+                            <th>Date & Time</th>
+                            <th>Description</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var t in Model)
+                        {
+                            <tr>
+                                <td>@t.TransactionDate.ToString("dd MMM yyyy, hh:mm tt")</td>
+                                <td>@t.Description</td>
+                                <td>@t.TransactionType</td>
+                                <td>
+                                    @if (t.TransactionType == "Recharge")
+                                    {
+                                        <span class="text-success-glow">+ PKR @t.Amount?.ToString("N2")</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-danger-glow">- PKR @t.Amount?.ToString("N2")</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+    </div>
+</div>

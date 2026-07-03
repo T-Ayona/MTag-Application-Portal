@@ -1,0 +1,143 @@
+﻿@model List<MTagMVC.Models.Complaint>
+@{
+    Layout = "_Layout";
+}
+
+@section Styles {
+    <style>
+        body {
+            background: #ffffff !important;
+            color: #212529 !important;
+        }
+    </style>
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+        <div>
+            <h2 class="fw-bold mb-0">Executive Overview</h2>
+            <span class="badge bg-dark p-2 text-uppercase">System Administrator</span>
+        </div>
+        <div class="d-flex gap-2">
+            <a asp-controller="Admin" asp-action="ManageApplications" class="btn btn-outline-secondary btn-sm">All Applications</a>
+            <a asp-controller="Account" asp-action="Logout" class="btn btn-danger btn-sm px-3">Logout</a>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm bg-dark text-white p-3 h-100">
+                <h6 class="small text-uppercase opacity-75">Total Revenue</h6>
+                <h2 class="fw-bold mb-0">PKR @ViewBag.Revenue</h2>
+                <span class="small text-success">Verified Payments</span>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm bg-warning p-3 h-100">
+                <h6 class="small text-uppercase fw-bold text-dark opacity-75">Pending Reviews</h6>
+                <h2 class="fw-bold mb-0 text-dark">@ViewBag.Pending</h2>
+                <a asp-controller="Admin" asp-action="ManageApplications" class="text-dark small fw-bold text-decoration-none mt-2">Verify Now →</a>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm bg-success text-white p-3 h-100">
+                <h6 class="small text-uppercase opacity-75">Issued M-Tags</h6>
+                <h2 class="fw-bold mb-0">@ViewBag.Approved</h2>
+                <span class="small">Active Vehicles</span>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm bg-primary text-white p-3 h-100">
+                <h6 class="small text-uppercase opacity-75">Registered Users</h6>
+                <h2 class="fw-bold mb-0">@ViewBag.Users</h2>
+                <span class="small">Total Motorists</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <h5 class="fw-bold mb-0 text-dark">Recent Complaints & Inquiries</h5>
+            <a asp-controller="Admin" asp-action="AllComplaints" class="btn btn-sm btn-outline-primary fw-bold">View All</a>
+        </div>
+        <div class="card-body p-0">
+            @if (Model.Any())
+            {
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light text-uppercase small fw-bold">
+                        <tr>
+                            <th>ID</th>
+                            <th>User</th>
+                            <th>Subject</th>
+                            <th>Message</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var c in Model)
+                        {
+                            <tr>
+                                <td class="small text-muted">@c.ComplaintID</td>
+                                <td class="small fw-bold">@c.User?.FullName</td>
+                                <td class="fw-bold">@c.Subject</td>
+                                <td class="small">@c.Message</td>
+                                <td>
+                                    @{
+                                        string cls = c.Status == "Resolved" ? "badge bg-success" :
+                                        c.Status == "Dismissed" ? "badge bg-secondary" : "badge bg-warning text-dark";
+                                    }
+                                    <span class="@cls">@c.Status</span>
+                                </td>
+                                <td>
+                                    @if (c.Status == "Open")
+                                    {
+                                        <div class="d-flex gap-2">
+                                            <form method="post" asp-controller="Admin" asp-action="ResolveComplaint" style="margin:0;">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="complaintId" value="@c.ComplaintID" />
+                                                <button type="submit" class="btn btn-sm btn-success px-3">Mark Resolved</button>
+                                            </form>
+                                            <form method="post" asp-controller="Admin" asp-action="DismissComplaint" style="margin:0;">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="complaintId" value="@c.ComplaintID" />
+                                                <button type="submit" class="btn btn-sm btn-danger px-2" onclick="return confirm('Dismiss this complaint?')">×</button>
+                                            </form>
+                                        </div>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <div class="p-4 text-center text-muted">No complaints found in the system.</div>
+            }
+        </div>
+    </div>
+
+    <div class="alert alert-info border-0 shadow-sm d-flex align-items-center mb-4">
+        <div class="me-3 fs-4">💡</div>
+        <div>
+            <strong>Administrator Tip:</strong> Always cross-check the user's <strong>Transaction ID</strong> with your bank statement before approving an M-Tag application.
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card border-0 shadow-sm p-4 text-center bg-light">
+                <h5 class="fw-bold">Management Tools</h5>
+                <div class="d-flex justify-content-center gap-3 mt-3">
+                    <a asp-controller="Admin" asp-action="ManageApplications" class="btn btn-outline-dark px-4">Review All Applications</a>
+                    <a asp-controller="Admin" asp-action="ManageUsers" class="btn btn-outline-dark px-4">View User Database</a>
+                    <a asp-controller="Admin" asp-action="TollBooth" class="btn btn-outline-dark px-4">Toll Scanner</a>
+                    <a asp-controller="Admin" asp-action="Analytics" class="btn btn-outline-dark px-4">Analytics</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

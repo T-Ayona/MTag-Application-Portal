@@ -1,0 +1,1107 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>M-Tag System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="~/css/aesthetic.css" asp-append-version="true" />
+
+    <style>
+        .no-caret::after {
+            display: none !important;
+        }
+
+        .notif-scroll-area::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .notif-scroll-area::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .notif-scroll-area::-webkit-scrollbar-thumb {
+            background: rgba(0,212,255,0.3);
+            border-radius: 10px;
+        }
+
+        .m-logo-style {
+            background: linear-gradient(135deg, #00facd 0%, #00d4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            font-weight: 900;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .map-link-style {
+            color: #00d4ff !important;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none !important;
+            padding: 0 8px !important;
+            margin-left: 5px !important;
+            display: inline-flex;
+            align-items: center;
+            height: 100%;
+            vertical-align: middle;
+        }
+
+            .map-link-style:hover {
+                color: #ffffff !important;
+                background: rgba(0,212,255,0.1);
+                border-radius: 4px;
+                text-shadow: 0 0 8px rgba(0,212,255,0.6);
+            }
+
+            .map-link-style i {
+                margin-right: 5px;
+                line-height: 0;
+            }
+
+        .notification-dropdown {
+            width: 320px !important;
+            background: rgba(255,255,255,0.15) !important;
+            backdrop-filter: blur(20px) saturate(180%) !important;
+            -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+            border: 1px solid rgba(255,255,255,0.3) !important;
+            border-radius: 20px !important;
+            z-index: 1000000 !important;
+            padding: 0 !important;
+            overflow: hidden;
+            box-shadow: 0 8px 32px 0 rgba(0,0,0,0.3) !important;
+        }
+
+            .notification-dropdown .dropdown-header,
+            .notification-dropdown .bg-light,
+            .notification-dropdown .border-top {
+                background: transparent !important;
+                background-color: transparent !important;
+                border: none !important;
+                color: #ffffff !important;
+            }
+
+            .notification-dropdown h6,
+            .notification-dropdown p,
+            .notification-dropdown span,
+            .notification-dropdown .notification-item {
+                color: #ffffff !important;
+                text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            }
+
+        .notification-item:hover {
+            background: rgba(255,255,255,0.1) !important;
+        }
+
+        .btn-m-tag-gradient {
+            background: linear-gradient(135deg, #164e63 0%, #0891b2 100%) !important;
+            color: #ffffff !important;
+            border: none !important;
+            border-radius: 10px !important;
+            padding: 10px 15px !important;
+            font-weight: 600 !important;
+            text-align: center;
+            display: block;
+            margin: 10px;
+            text-decoration: none !important;
+            transition: all 0.3s ease;
+        }
+
+            .btn-m-tag-gradient:hover {
+                filter: brightness(1.2);
+                box-shadow: 0 0 15px rgba(8,145,178,0.5);
+                color: #ffffff !important;
+            }
+
+        .badge-small {
+            font-size: 0.65rem !important;
+            padding: 0.35em 0.5em !important;
+            z-index: 10000 !important;
+        }
+
+        .btn-help {
+            border: 1px solid #0dcaf0;
+            color: #0dcaf0 !important;
+            font-size: 0.75rem !important;
+            padding: 0.25rem 0.6rem !important;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            background: rgba(13,202,240,0.1);
+            border-radius: 50px;
+        }
+
+            .btn-help:hover {
+                background-color: #0dcaf0;
+                color: #000 !important;
+            }
+
+        .logo-rounded {
+            border-radius: 8px;
+            height: 35px;
+            width: auto;
+        }
+
+        .navbar, header, .top-bar {
+            position: relative !important;
+            z-index: 999999 !important;
+        }
+
+        .nav-item.dropdown {
+            position: relative !important;
+        }
+
+        .main-content, .container.body-content {
+            position: relative !important;
+            z-index: 1 !important;
+        }
+
+        .swal-glass-popup {
+            background: rgba(255,255,255,0.1) !important;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.2) !important;
+            color: white !important;
+            border-radius: 20px !important;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6) !important;
+        }
+
+        .swal2-title, .swal2-html-container {
+            color: white !important;
+        }
+
+        /* ── FOOTER ── */
+        .mtag-footer {
+            background: linear-gradient(135deg, #0f172a 0%, #164e63 100%);
+            border-top: 1px solid rgba(0,212,255,0.2);
+            color: rgba(255,255,255,0.75);
+            padding: 40px 0 20px;
+            font-size: 0.88rem;
+        }
+
+            .mtag-footer .footer-brand {
+                font-size: 1.3rem;
+                font-weight: 900;
+                letter-spacing: 0.5px;
+            }
+
+                .mtag-footer .footer-brand span {
+                    background: linear-gradient(135deg, #00facd 0%, #00d4ff 100%);
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                }
+
+            .mtag-footer .footer-tagline {
+                color: rgba(255,255,255,0.45);
+                font-size: 0.8rem;
+                margin-top: 4px;
+            }
+
+            .mtag-footer .footer-heading {
+                color: #00d4ff;
+                font-size: 0.75rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1.5px;
+                margin-bottom: 14px;
+                border-bottom: 1px solid rgba(0,212,255,0.2);
+                padding-bottom: 6px;
+            }
+
+            .mtag-footer ul {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+
+                .mtag-footer ul li {
+                    margin-bottom: 8px;
+                }
+
+                    .mtag-footer ul li a {
+                        color: rgba(255,255,255,0.6);
+                        text-decoration: none;
+                        transition: color 0.2s ease;
+                        font-size: 0.85rem;
+                    }
+
+                        .mtag-footer ul li a:hover {
+                            color: #00d4ff;
+                        }
+
+                    .mtag-footer ul li i {
+                        color: #00d4ff;
+                        margin-right: 6px;
+                        font-size: 0.8rem;
+                    }
+
+            .mtag-footer .footer-divider {
+                border-color: rgba(255,255,255,0.08);
+                margin: 25px 0 15px;
+            }
+
+            .mtag-footer .footer-bottom {
+                color: rgba(255,255,255,0.4);
+                font-size: 0.78rem;
+            }
+
+                .mtag-footer .footer-bottom span {
+                    color: #00d4ff;
+                }
+
+            .mtag-footer .badge-footer {
+                background: rgba(0,212,255,0.12);
+                border: 1px solid rgba(0,212,255,0.3);
+                color: #00d4ff;
+                font-size: 0.7rem;
+                padding: 3px 10px;
+                border-radius: 50px;
+                font-weight: 600;
+                letter-spacing: 0.5px;
+            }
+
+        /* ── FIX 5: Dot Pulse Animation ── */
+        @@keyframes dotPulse {
+            0%, 80%, 100% {
+                opacity: 0.2;
+                transform: scale(0.8);
+            }
+
+            40% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+
+    <script>
+        (function () {
+            if (localStorage.getItem('mtag_visibility') === 'high') {
+                document.body.classList.add('high-visibility');
+            }
+        })();
+    </script>
+
+
+
+
+
+    <nav class="navbar navbar-expand-lg navbar-dark"
+         style="background: linear-gradient(135deg, #0f172a 0%, #164e63 100%) !important; border-bottom: 1px solid rgba(255,255,255,0.05);">
+
+        <div class="container-fluid px-4">
+
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2"
+               asp-controller="Home"
+               asp-action="Index">
+
+                <img src="~/images/ii.png"
+                     alt="Logo"
+                     style="height:45px; width:auto; border-radius:8px;" />
+
+                <span>
+                    <span class="m-logo-style">M</span>-Tag Portal
+                </span>
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 d-flex align-items-center"
+                    style="gap:0px; margin-top:2px;">
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           style="padding:7px 10px;border-radius:10px;font-size:0.90rem;font-weight:500;transition:0.2s;"
+                           onmouseover="this.style.background='rgba(255,255,255,0.08)'"
+                           onmouseout="this.style.background='transparent'"
+                           asp-controller="Home"
+                           asp-action="Index">
+                            Home
+                        </a>
+                    </li>
+
+                    @if (Context.Session.GetString("role") == null)
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               style="padding:7px 10px;border-radius:10px;font-size:0.90rem;font-weight:500;transition:0.2s;"
+                               onmouseover="this.style.background='rgba(255,255,255,0.08)'"
+                               onmouseout="this.style.background='transparent'"
+                               asp-controller="Account"
+                               asp-action="Login">
+                                Login
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               style="padding:7px 10px;border-radius:10px;font-size:0.90rem;font-weight:500;transition:0.2s;"
+                               onmouseover="this.style.background='rgba(255,255,255,0.08)'"
+                               onmouseout="this.style.background='transparent'"
+                               asp-controller="Account"
+                               asp-action="Register">
+                                Register
+                            </a>
+                        </li>
+                    }
+
+                    @if (Context.Session.GetString("role") == "User")
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               style="padding:7px 10px;border-radius:10px;font-size:0.90rem;font-weight:500;transition:0.2s;"
+                               onmouseover="this.style.background='rgba(255,255,255,0.08)'"
+                               onmouseout="this.style.background='transparent'"
+                               asp-controller="User"
+                               asp-action="Dashboard">
+                                Dashboard
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               style="padding:7px 10px;border-radius:10px;font-size:0.90rem;font-weight:500;transition:0.2s;"
+                               onmouseover="this.style.background='rgba(255,255,255,0.08)'"
+                               onmouseout="this.style.background='transparent'"
+                               asp-controller="User"
+                               asp-action="AddVehicle">
+                                Apply Now
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               style="padding:7px 10px;border-radius:10px;font-size:0.90rem;font-weight:500;transition:0.2s;"
+                               onmouseover="this.style.background='rgba(255,255,255,0.08)'"
+                               onmouseout="this.style.background='transparent'"
+                               asp-controller="User"
+                               asp-action="ApplicationStatus">
+                                My Applications
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-danger fw-bold d-flex align-items-center"
+                               style="padding:7px 10px;border-radius:10px;font-size:0.90rem;transition:0.2s;"
+                               onmouseover="this.style.background='rgba(255,77,77,0.10)'"
+                               onmouseout="this.style.background='transparent'"
+                               asp-controller="User"
+                               asp-action="RegisterComplaint">
+
+                                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                                Report
+                            </a>
+                        </li>
+                    }
+
+                    @if (Context.Session.GetString("role") == "Admin")
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               style="padding:7px 10px;border-radius:10px;font-size:0.90rem;font-weight:500;transition:0.2s;"
+                               onmouseover="this.style.background='rgba(255,255,255,0.08)'"
+                               onmouseout="this.style.background='transparent'"
+                               asp-controller="Admin"
+                               asp-action="Dashboard">
+                                Admin Home
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               style="padding:7px 10px;border-radius:10px;font-size:0.90rem;font-weight:500;transition:0.2s;"
+                               onmouseover="this.style.background='rgba(255,255,255,0.08)'"
+                               onmouseout="this.style.background='transparent'"
+                               asp-controller="Admin"
+                               asp-action="ManageApplications">
+                                Review Requests
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               style="padding:7px 10px;border-radius:10px;font-size:0.90rem;font-weight:500;transition:0.2s;"
+                               onmouseover="this.style.background='rgba(255,255,255,0.08)'"
+                               onmouseout="this.style.background='transparent'"
+                               asp-controller="Admin"
+                               asp-action="ManageUsers">
+                                Manage Users
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               style="padding:7px 10px;border-radius:10px;font-size:0.90rem;font-weight:500;transition:0.2s;"
+                               onmouseover="this.style.background='rgba(255,255,255,0.08)'"
+                               onmouseout="this.style.background='transparent'"
+                               asp-controller="Admin"
+                               asp-action="AddNews">
+                                Manage News
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link fw-bold"
+                               style="padding:7px 10px;border-radius:10px;font-size:0.90rem;color:#00d4ff;transition:0.2s;"
+                               onmouseover="this.style.background='rgba(0,212,255,0.10)'"
+                               onmouseout="this.style.background='transparent'"
+                               asp-controller="Admin"
+                               asp-action="Analytics">
+
+                                <i class="bi bi-graph-up-arrow me-1"></i>
+                                Analytics
+                            </a>
+                        </li>
+                    }
+
+                    @if (Context.Session.GetString("role") != "Admin")
+                    {
+                        <li class="nav-item">
+
+
+
+
+
+
+                            <!-- REPLACE WITH THIS — uses Razor routing instead -->
+                            <a class="nav-link map-link-style d-flex align-items-center"
+                               style="padding:7px 10px;border-radius:10px;font-size:0.90rem;font-weight:500;transition:0.2s;gap:4px;"
+                               onmouseover="this.style.background='rgba(0,212,255,0.08)'"
+                               onmouseout="this.style.background='transparent'"
+                               asp-controller="Home"
+                               asp-action="MTagCenters">
+                                <i class="bi bi-geo-alt" style="font-size:0.82rem;"></i>
+                                <span>Locations</span>
+                            </a>
+
+
+
+
+
+
+
+
+
+
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               style="padding:7px 10px;border-radius:10px;font-size:0.90rem;font-weight:500;transition:0.2s;"
+                               onmouseover="this.style.background='rgba(255,255,255,0.08)'"
+                               onmouseout="this.style.background='transparent'"
+                               asp-controller="Home"
+                               asp-action="About">
+                                About Us
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               style="padding:7px 10px;border-radius:10px;font-size:0.90rem;font-weight:500;transition:0.2s;"
+                               onmouseover="this.style.background='rgba(255,255,255,0.08)'"
+                               onmouseout="this.style.background='transparent'"
+                               asp-controller="Home"
+                               asp-action="ContactUs">
+                                Contact
+                            </a>
+                        </li>
+                    }
+
+                </ul>
+
+                <div class="d-flex align-items-center gap-2">
+
+                    <button type="button"
+                            id="hv-toggle-btn"
+                            onclick="toggleVisibilityMode()"
+                            title="Toggle High Visibility Mode"
+                            style="width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,0.10);background:rgba(255,255,255,0.04);color:white;backdrop-filter:blur(8px);transition:0.2s;font-size:0.82rem;display:flex;align-items:center;justify-content:center;"
+                            onmouseover="this.style.background='rgba(255,255,255,0.10)'"
+                            onmouseout="this.style.background='rgba(255,255,255,0.04)'">
+
+                        <i class="bi bi-moon-fill" id="hv-icon"></i>
+                    </button>
+
+                    @if (Context.Session.GetString("role") == "User")
+                    {
+                        var uid = Context.Session.GetInt32("userid");
+                        var notifCount = 0;
+                        List<MTagMVC.Models.Notification> navNotifs = new();
+
+                        if (uid.HasValue)
+                        {
+                            var db = Context.RequestServices.GetService(typeof(MTagMVC.Data.AppDbContext)) as MTagMVC.Data.AppDbContext;
+
+                            if (db != null)
+                            {
+                                navNotifs = db.Notifications
+                                .Where(n => n.UserID == uid.Value && !n.IsRead)
+                                .OrderByDescending(n => n.CreatedAt)
+                                .ToList();
+
+                                notifCount = navNotifs.Count;
+                            }
+                        }
+
+                        <div class="dropdown">
+
+                            <a href="#"
+                               class="text-white position-relative text-decoration-none dropdown-toggle no-caret d-flex align-items-center justify-content-center"
+                               data-bs-toggle="dropdown"
+                               aria-expanded="false"
+                               style="width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,0.10);background:rgba(255,255,255,0.04);transition:0.2s;font-size:0.82rem;"
+                               onmouseover="this.style.background='rgba(255,255,255,0.10)'"
+                               onmouseout="this.style.background='rgba(255,255,255,0.04)'">
+
+                                <i class="bi bi-bell-fill" style="font-size:0.88rem;"></i>
+
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger badge-small"
+                                      style="font-size:0.58rem;padding:4px 5px;">
+                                    @notifCount
+                                </span>
+                            </a>
+
+                            <ul class="dropdown-menu dropdown-menu-end shadow-lg notification-dropdown mt-3">
+
+                                <li class="px-3 py-2 d-flex justify-content-between align-items-center"
+                                    style="border-bottom:1px solid rgba(255,255,255,0.1);">
+
+                                    <h6 class="mb-0 fw-bold text-white small text-uppercase"
+                                        style="letter-spacing:1px;">
+                                        Notifications
+                                    </h6>
+
+                                    <span class="badge rounded-pill"
+                                          style="background:rgba(0,212,255,0.2);color:#00d4ff;font-size:0.65rem;">
+                                        @notifCount unread
+                                    </span>
+                                </li>
+
+                                <div style="max-height:320px; overflow-y:auto; padding:4px 0;"
+                                     class="notif-scroll-area">
+
+                                    @if (navNotifs.Count == 0)
+                                    {
+                                    <li class="px-3 py-4 text-center text-white-50 small">
+                                        <i class="bi bi-bell-slash mb-2 d-block fs-4"></i>
+                                        No unread notifications
+                                    </li>
+                                }
+
+                                @foreach (var notif in navNotifs)
+                                {
+                                    <li class="notification-item px-3 py-2"
+                                        style="border-bottom:1px solid rgba(255,255,255,0.05);">
+
+                                        <div class="d-flex align-items-start gap-2">
+
+                                            <i class="bi bi-info-circle-fill text-info mt-1"
+                                               style="font-size:0.75rem; flex-shrink:0;"></i>
+
+                                            <div class="flex-grow-1" style="min-width:0;">
+                                                <p class="mb-0 small fw-semibold text-white"
+                                                   style="font-size:0.78rem; line-height:1.3;">
+                                                    @notif.Message
+                                                </p>
+
+                                                <span class="text-white-50"
+                                                      style="font-size:0.65rem;">
+                                                    @notif.CreatedAt.ToString("MMM dd, HH:mm")
+                                                </span>
+                                            </div>
+
+                                            <form method="post"
+                                                  asp-controller="User"
+                                                  asp-action="DismissNotificationBell"
+                                                  style="margin:0; flex-shrink:0;">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <input type="hidden"
+                                                       name="notificationId"
+                                                       value="@notif.NotificationID" />
+
+                                                <button type="submit"
+                                                        style="background:none;border:none;color:rgba(255,255,255,0.35);cursor:pointer;font-size:0.85rem;padding:0 0 0 4px;line-height:1;transition:color 0.2s;"
+                                                        onmouseover="this.style.color='#ff4d4d';"
+                                                        onmouseout="this.style.color='rgba(255,255,255,0.35)';"
+                                                        title="Dismiss">
+                                                    ×
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+
+                                    </li>
+                                }
+
+                        </div>
+
+                        <li class="p-2"
+                            style="border-top:1px solid rgba(255,255,255,0.08);">
+
+                            <a class="btn-m-tag-gradient"
+                               asp-controller="User"
+                               asp-action="Dashboard">
+                                View Dashboard
+                            </a>
+                        </li>
+
+                        </ul>
+
+                    </div>
+                }
+
+                <a class="d-flex align-items-center justify-content-center text-decoration-none"
+                   asp-controller="Home"
+                   asp-action="Help"
+                   title="Help"
+                   style="width:34px;height:34px;border-radius:10px;border:1px solid rgba(0,212,255,0.22);background:rgba(0,212,255,0.05);color:#00d4ff;font-size:0.82rem;transition:0.2s;"
+                   onmouseover="this.style.background='rgba(0,212,255,0.14)'"
+                   onmouseout="this.style.background='rgba(0,212,255,0.05)'">
+
+                    <i class="bi bi-question-circle"></i>
+                </a>
+
+                @if (Context.Session.GetString("role") != null)
+                {
+                    <a class="d-inline-flex align-items-center justify-content-center text-decoration-none"
+                       style="width:34px;height:34px;padding:0;border-radius:10px;border:1px solid rgba(255,255,255,0.10);background:rgba(255,255,255,0.04);color:white;font-size:0.82rem;transition:0.2s;"
+                       onmouseover="this.style.background='rgba(255,255,255,0.10)'"
+                       onmouseout="this.style.background='rgba(255,255,255,0.04)'"
+                       asp-controller="Account"
+                       asp-action="Logout"
+                       title="Logout">
+
+                        <i class="bi bi-power"></i>
+                    </a>
+                }
+
+            </div>
+
+        </div>
+
+        </div>
+
+    </nav>
+
+
+
+
+
+
+
+    <div class="main-content-wrapper">
+        @RenderBody()
+    </div>
+
+    <!-- ── SITE-WIDE FOOTER ── -->
+    <footer class="mtag-footer">
+        <div class="container">
+            <div class="row g-4">
+
+                <!-- Brand -->
+                <div class="col-md-4">
+                    <div class="footer-brand mb-1">
+                        <span>M</span>-Tag Portal
+                    </div>
+                    <div class="footer-tagline">Pakistan's Digital Motorway Tag System</div>
+                    <p class="mt-3" style="color:rgba(255,255,255,0.5); font-size:0.82rem; line-height:1.6;">
+                        A modern electronic toll collection platform enabling seamless, cashless travel across Pakistan's national motorway network.
+                    </p>
+                    <span class="badge-footer mt-2 d-inline-block">🛣️ National Motorway Network</span>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-md-2 offset-md-1">
+                    <div class="footer-heading">Quick Links</div>
+                    <ul>
+                        <li><a asp-controller="Home" asp-action="Index"><i class="bi bi-house-door"></i>Home</a></li>
+                        <li><a asp-controller="Home" asp-action="AboutUs"><i class="bi bi-info-circle"></i>About Us</a></li>
+                        <li><a asp-controller="Home" asp-action="ContactUs"><i class="bi bi-envelope"></i>Contact</a></li>
+                        <li><a asp-controller="Home" asp-action="Help"><i class="bi bi-question-circle"></i>Help Center</a></li>
+                        <li><a href="https://www.google.com/maps/search/M-Tag+registration+center" target="_blank"><i class="bi bi-geo-alt"></i>M-Tag Centers</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div class="col-md-2">
+                    <div class="footer-heading">Services</div>
+                    <ul>
+                        <li><a asp-controller="Account" asp-action="Register"><i class="bi bi-person-plus"></i>Register</a></li>
+                        <li><a asp-controller="User" asp-action="ApplyMTag"><i class="bi bi-tag"></i>Apply M-Tag</a></li>
+                        <li><a asp-controller="User" asp-action="Recharge"><i class="bi bi-wallet2"></i>Recharge Balance</a></li>
+                        <li><a asp-controller="User" asp-action="ApplicationStatus"><i class="bi bi-clipboard-check"></i>Track Application</a></li>
+                        <li><a asp-controller="User" asp-action="RegisterComplaint"><i class="bi bi-megaphone"></i>File Complaint</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="col-md-3">
+                    <div class="footer-heading">Contact Info</div>
+                    <ul>
+                        <li><i class="bi bi-telephone"></i><span style="color:rgba(255,255,255,0.6);">0800-MTAG-PK (Toll Free)</span></li>
+                        <li><i class="bi bi-envelope-at"></i><span style="color:rgba(255,255,255,0.6);">support@mtagportal.pk</span></li>
+                        <li><i class="bi bi-geo-alt"></i><span style="color:rgba(255,255,255,0.6);">NHA HQ, G-9/4, Islamabad</span></li>
+                        <li><i class="bi bi-clock"></i><span style="color:rgba(255,255,255,0.6);">Mon–Fri, 9:00 AM – 5:00 PM</span></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <hr class="footer-divider" />
+
+            <div class="row align-items-center footer-bottom">
+                <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+                    &copy; @DateTime.Now.Year <span>M-Tag Portal</span>. All rights reserved.
+                    &nbsp;|&nbsp; Developed by <span>Abdullah Irfan</span>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <span style="color:rgba(255,255,255,0.3); font-size:0.75rem;">
+                        <i class="bi bi-shield-check me-1" style="color:#00d4ff;"></i>Secure Platform &nbsp;|&nbsp;
+                        <i class="bi bi-lightning-charge me-1" style="color:#00d4ff;"></i>Powered by NHA &nbsp;|&nbsp;
+                        <i class="bi bi-globe me-1" style="color:#00d4ff;"></i>Pakistan
+                    </span>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- ── END FOOTER ── -->
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    @if (TempData["Success"] != null)
+    {
+        <script>
+            Swal.fire({
+                title: 'Success',
+                text: '@Html.Raw(TempData["Success"])',
+                icon: 'success',
+                customClass: { popup: 'swal-glass-popup' },
+                timer: 3000,
+                showConfirmButton: false
+            });
+        </script>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <script>
+            Swal.fire({
+                title: 'Error',
+                text: '@Html.Raw(TempData["Error"])',
+                icon: 'error',
+                customClass: { popup: 'swal-glass-popup' }
+            });
+        </script>
+    }
+    @if (TempData["Warning"] != null)
+    {
+        <script>
+            Swal.fire({
+                title: 'Warning',
+                text: '@Html.Raw(TempData["Warning"])',
+                icon: 'warning',
+                customClass: { popup: 'swal-glass-popup' }
+            });
+        </script>
+    }
+
+    <!-- M-Tag AI Chatbot Window -->
+    <div id="mtag-window" style="display:flex; flex-direction:column; height:420px; width:320px; position:fixed; bottom:20px; right:20px; z-index:2147483647; border-radius:16px; overflow:hidden; box-shadow:0 8px 32px rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.15); background:rgba(15,23,42,0.35); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); transition:height 0.3s ease;">
+        <div id="mtag-header" style="background:rgba(8,145,178,0.6); padding:12px; cursor:move; display:flex; justify-content:space-between; align-items:center; color:white; font-weight:bold; user-select:none; border-bottom:1px solid rgba(255,255,255,0.1);">
+            <span>🤖 M-Tag AI</span>
+            <div style="display:flex; gap:8px;">
+                <button type="button" onclick="toggleMTagMinimize()" style="background:none; border:none; color:white; cursor:pointer; font-weight:bold; font-size:18px;">−</button>
+                <button type="button" onclick="closeMTag()" style="background:none; border:none; color:white; cursor:pointer; font-weight:bold; font-size:18px;">×</button>
+            </div>
+        </div>
+        <div id="mtag-content" style="display:flex; flex-direction:column; flex:1; overflow:hidden;">
+            <div id="mtag-body" style="flex:1; overflow-y:auto; padding:15px; display:flex; flex-direction:column; gap:12px; background:transparent; scroll-behavior:smooth;"></div>
+
+            <!-- FIX 4: Updated input row with Mic + Speaker buttons -->
+            <div style="padding:10px; background:rgba(0,0,0,0.2); display:flex; gap:6px; border-top:1px solid rgba(255,255,255,0.1); align-items:center;">
+                <button type="button" id="mtag-mic-btn" onclick="toggleChatMic()" title="Click to speak"
+                        style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); color:rgba(255,255,255,0.6); border-radius:50%; width:32px; height:32px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; transition:0.2s;">
+                    🎤
+                </button>
+                <input type="text" id="mtag-input" placeholder="Type here..."
+                       onkeydown="handleMTagEnter(event)"
+                       style="flex:1; border-radius:20px; padding:8px 12px; border:1px solid rgba(255,255,255,0.2); background:rgba(0,0,0,0.4); color:white; outline:none; font-size:13px;" />
+                <button type="button" id="mtag-speak-btn" onclick="isSpeaking ? stopSpeaking() : null" title="AI Voice"
+                        style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); color:rgba(255,255,255,0.5); border-radius:50%; width:32px; height:32px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0;">
+                    🔈
+                </button>
+                <button type="button" id="mtag-btn" onclick="sendToMTag()"
+                        style="background:rgba(8,145,178,0.8); border:1px solid rgba(255,255,255,0.2); color:white; border-radius:50%; width:34px; height:34px; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                    ➤
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <button type="button" id="mtag-open-btn" onclick="openMTag()" style="display:none; position:fixed; bottom:20px; right:20px; z-index:2147483647; background:rgba(8,145,178,0.6); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,0.2); color:white; border-radius:50%; width:55px; height:55px; font-size:25px; cursor:pointer; box-shadow:0 4px 15px rgba(0,0,0,0.3);">💬</button>
+
+    <!-- FIX 2 + FIX 3: Replaced chatbot script with Voice AI + Thinking Delay version -->
+    <script>
+        var isSpeaking = false;
+        var speechSynth = window.speechSynthesis;
+        var girlVoice = null;
+
+        function loadVoice() {
+            var voices = speechSynth.getVoices();
+            var preferred = ["Google UK English Female","Microsoft Zira","Samantha","Karen","Moira","Tessa","Fiona","Victoria"];
+            for (var i = 0; i < preferred.length; i++) {
+                var found = voices.find(function(v) { return v.name.indexOf(preferred[i]) >= 0; });
+                if (found) { girlVoice = found; break; }
+            }
+            if (!girlVoice) {
+                girlVoice = voices.find(function(v) { return v.gender === 'female' || v.name.toLowerCase().indexOf('female') >= 0; });
+            }
+            if (!girlVoice && voices.length > 0) {
+                girlVoice = voices.find(function(v) { return v.lang === 'en-GB' || v.lang === 'en-US'; }) || voices[0];
+            }
+        }
+
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = loadVoice;
+        }
+        setTimeout(loadVoice, 500);
+
+        function speakText(text) {
+            if (!speechSynth) return;
+            speechSynth.cancel();
+            var utt = new SpeechSynthesisUtterance(text);
+            if (girlVoice) utt.voice = girlVoice;
+            utt.pitch = 1.1;
+            utt.rate = 0.95;
+            utt.volume = 1;
+            isSpeaking = true;
+            utt.onend = function() { isSpeaking = false; updateSpeakerBtn(false); };
+            utt.onerror = function() { isSpeaking = false; updateSpeakerBtn(false); };
+            speechSynth.speak(utt);
+            updateSpeakerBtn(true);
+        }
+
+        function updateSpeakerBtn(speaking) {
+            var btn = document.getElementById('mtag-speak-btn');
+            if (!btn) return;
+            btn.innerHTML = speaking ? '🔊' : '🔈';
+            btn.style.color = speaking ? '#00d4ff' : 'rgba(255,255,255,0.5)';
+        }
+
+        function stopSpeaking() {
+            speechSynth.cancel();
+            isSpeaking = false;
+            updateSpeakerBtn(false);
+        }
+
+        var recognition2;
+        var isListeningChat = false;
+
+        function initChatVoice() {
+            if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) return;
+            var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition2 = new SR();
+            recognition2.continuous = false;
+            recognition2.interimResults = false;
+            recognition2.lang = 'en-US';
+            recognition2.onresult = function(e) {
+                var text = e.results[0][0].transcript;
+                document.getElementById('mtag-input').value = text;
+                isListeningChat = false;
+                updateMicBtn(false);
+                setTimeout(function() { sendToMTag(); }, 300);
+            };
+            recognition2.onerror = function() { isListeningChat = false; updateMicBtn(false); };
+            recognition2.onend = function() { isListeningChat = false; updateMicBtn(false); };
+        }
+
+        function toggleChatMic() {
+            if (!recognition2) { initChatVoice(); }
+            if (!recognition2) { alert("Voice not supported. Use Chrome or Edge."); return; }
+            if (isListeningChat) {
+                recognition2.stop();
+                isListeningChat = false;
+                updateMicBtn(false);
+            } else {
+                recognition2.start();
+                isListeningChat = true;
+                updateMicBtn(true);
+            }
+        }
+
+        function updateMicBtn(listening) {
+            var btn = document.getElementById('mtag-mic-btn');
+            if (!btn) return;
+            btn.innerHTML = listening ? '🔴' : '🎤';
+            btn.title = listening ? 'Listening... Click to stop' : 'Click to speak';
+            btn.style.background = listening ? 'rgba(239,68,68,0.4)' : 'rgba(255,255,255,0.08)';
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            // ── Restore visibility icon state ──
+            if (localStorage.getItem('mtag_visibility') === 'high') {
+                var icon = document.getElementById('hv-icon');
+                if (icon) {
+                    icon.classList.remove('bi-moon-fill');
+                    icon.classList.add('bi-sun-fill');
+                }
+            }
+
+            var body = document.getElementById("mtag-body");
+            var saved = localStorage.getItem("mtag_chat_history");
+            if (saved) {
+                body.innerHTML = saved;
+            } else {
+                body.innerHTML = '<div style="align-self:flex-start;background:rgba(255,255,255,0.1);color:white;padding:10px 14px;border-radius:12px;max-width:85%;font-size:13px;border:1px solid rgba(255,255,255,0.1);">Hello! I am M-Tag AI. How can I assist you today?</div>';
+            }
+            body.scrollTop = body.scrollHeight;
+            if (localStorage.getItem("mtag_closed") === "true") closeMTag();
+            if (localStorage.getItem("mtag_minimized") === "true") {
+                document.getElementById("mtag-content").style.display = "none";
+                document.getElementById("mtag-window").style.height = "48px";
+            }
+            initChatVoice();
+        });
+
+        // ── HIGH VISIBILITY TOGGLE ──
+        function toggleVisibilityMode() {
+            var body = document.body;
+            var icon = document.getElementById('hv-icon');
+            if (body.classList.contains('high-visibility')) {
+                // Switch back to glass mode
+                body.classList.remove('high-visibility');
+                localStorage.setItem('mtag_visibility', 'normal');
+                if (icon) {
+                    icon.classList.remove('bi-sun-fill');
+                    icon.classList.add('bi-moon-fill');
+                }
+            } else {
+                // Switch to solid / high-visibility mode
+                body.classList.add('high-visibility');
+                localStorage.setItem('mtag_visibility', 'high');
+                if (icon) {
+                    icon.classList.remove('bi-moon-fill');
+                    icon.classList.add('bi-sun-fill');
+                }
+            }
+        }
+
+        function handleMTagEnter(e) {
+            if (e.key === "Enter") { e.preventDefault(); sendToMTag(); }
+        }
+
+        function sendToMTag() {
+            var input = document.getElementById("mtag-input");
+            var btn = document.getElementById("mtag-btn");
+            var msg = input.value.trim();
+            if (!msg) return;
+            var body = document.getElementById("mtag-body");
+            input.disabled = true;
+            btn.disabled = true;
+            stopSpeaking();
+
+            body.innerHTML += '<div style="align-self:flex-end;background:rgba(0,250,205,0.15);color:#00facd;padding:10px 14px;border-radius:12px;max-width:80%;font-size:13px;border:1px solid rgba(0,250,205,0.2);margin-top:5px;">' + msg + '</div>';
+            input.value = "";
+
+            var thinkDelay = Math.floor(Math.random() * 600) + 400;
+            var tId = "typing-" + Date.now();
+            body.innerHTML += '<div id="' + tId + '" style="align-self:flex-start;color:rgba(255,255,255,0.45);font-size:11px;font-style:italic;margin-left:5px;margin-top:5px;display:flex;align-items:center;gap:6px;"><span style="display:inline-flex;gap:3px;"><span class="dot-pulse" style="width:5px;height:5px;border-radius:50%;background:#00d4ff;animation:dotPulse 1s infinite 0s;display:inline-block;"></span><span class="dot-pulse" style="width:5px;height:5px;border-radius:50%;background:#00d4ff;animation:dotPulse 1s infinite 0.2s;display:inline-block;"></span><span class="dot-pulse" style="width:5px;height:5px;border-radius:50%;background:#00d4ff;animation:dotPulse 1s infinite 0.4s;display:inline-block;"></span></span> M-Tag AI is thinking...</div>';
+            body.scrollTop = body.scrollHeight;
+
+            setTimeout(function() {
+                fetch('/api/chatapi/ask', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: msg })
+                })
+                .then(function(res) { return res.json(); })
+                .then(function(data) {
+                    var typingEl = document.getElementById(tId);
+                    if (typingEl) typingEl.remove();
+
+                    var respText = data.response || "I'm here to help with M-Tag questions.";
+
+                    body.innerHTML += '<div style="align-self:flex-start;background:rgba(255,255,255,0.1);color:white;padding:10px 14px;border-radius:12px;max-width:85%;font-size:13px;border:1px solid rgba(255,255,255,0.1);margin-top:5px;line-height:1.5;">' + respText + '</div>';
+                    localStorage.setItem("mtag_chat_history", body.innerHTML);
+                    body.scrollTop = body.scrollHeight;
+                    input.disabled = false; btn.disabled = false; input.focus();
+                    speakText(respText);
+                })
+                .catch(function() {
+                    var typingEl = document.getElementById(tId);
+                    if (typingEl) typingEl.remove();
+                    body.innerHTML += '<div style="align-self:flex-start;background:rgba(239,68,68,0.2);color:#fca5a5;padding:10px;border-radius:12px;font-size:13px;border:1px solid rgba(239,68,68,0.4);margin-top:5px;">Connection error. Please try again.</div>';
+                    body.scrollTop = body.scrollHeight;
+                    input.disabled = false; btn.disabled = false;
+                });
+            }, thinkDelay);
+        }
+
+        (function () {
+            var el = document.getElementById("mtag-window");
+            var handle = document.getElementById("mtag-header");
+            var isDragging = false; var offset = { x: 0, y: 0 };
+            handle.addEventListener('mousedown', function (e) {
+                isDragging = true;
+                offset.x = e.clientX - el.getBoundingClientRect().left;
+                offset.y = e.clientY - el.getBoundingClientRect().top;
+                el.style.transition = 'none';
+            });
+            document.addEventListener('mousemove', function (e) {
+                if (!isDragging) return;
+                el.style.bottom = "auto"; el.style.right = "auto";
+                el.style.left = (e.clientX - offset.x) + "px";
+                el.style.top = (e.clientY - offset.y) + "px";
+            });
+            document.addEventListener('mouseup', function () {
+                isDragging = false;
+                el.style.transition = 'height 0.3s ease';
+            });
+        })();
+
+        function toggleMTagMinimize() {
+            var content = document.getElementById("mtag-content");
+            var win = document.getElementById("mtag-window");
+            if (content.style.display === "none") {
+                content.style.display = "flex"; win.style.height = "420px";
+                localStorage.setItem("mtag_minimized", "false");
+            } else {
+                content.style.display = "none"; win.style.height = "48px";
+                localStorage.setItem("mtag_minimized", "true");
+            }
+        }
+        function closeMTag() {
+            document.getElementById("mtag-window").style.display = "none";
+            document.getElementById("mtag-open-btn").style.display = "block";
+            localStorage.setItem("mtag_closed", "true");
+        }
+        function openMTag() {
+            document.getElementById("mtag-window").style.display = "flex";
+            document.getElementById("mtag-open-btn").style.display = "none";
+            localStorage.setItem("mtag_closed", "false");
+        }
+    </script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

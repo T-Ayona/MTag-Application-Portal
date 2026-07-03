@@ -1,0 +1,142 @@
+﻿/* aesthetic.css */
+/* 1. Global Background & Fade-In */
+body {
+    background: linear-gradient(rgba(15,15,15,0.6), rgba(15,15,15,0.6)), url('/images/login-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    margin: 0;
+    animation: fadeInPage 0.8s ease-in-out;
+}
+
+@keyframes fadeInPage {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* 2. Glassmorphism Navigation Bar */
+.glass-nav {
+    background: linear-gradient(90deg, rgba(15,15,15,0.9) 0%, rgba(45,45,45,0.4) 100%) !important;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 15px 30px;
+}
+
+    .glass-nav .nav-link {
+        color: rgba(255,255,255,0.7) !important;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+    }
+
+        .glass-nav .nav-link:hover {
+            color: #ffffff !important;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+            transform: translateY(-2px);
+        }
+/* 3. Base Glass Card */
+.glass-card {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 15px;
+    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.4);
+    color: white;
+}
+
+/* HIGH VISIBILITY MODE */
+.glass-card,
+.notification-dropdown,
+#mtag-window,
+.dashboard-stat-card,
+.card,
+.glass-panel,
+.glass-box {
+    transition: background 0.35s ease, backdrop-filter 0.35s ease, border-color 0.35s ease;
+}
+
+body.high-visibility .glass-card {
+    background: linear-gradient(90deg, #121b2b 0%, #112432 50%, #112d38 100%) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid rgba(0, 212, 255, 0.30) !important;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.70) !important;
+}
+
+body.high-visibility .card {
+    background: linear-gradient(90deg, #121b2b 0%, #112432 50%, #112d38 100%) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid rgba(0, 212, 255, 0.20) !important;
+}
+
+body.high-visibility .notification-dropdown {
+    background: linear-gradient(90deg, #121b2b 0%, #112432 50%, #112d38 100%) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid rgba(0, 212, 255, 0.30) !important;
+}
+
+body.high-visibility #mtag-window {
+    background: linear-gradient(90deg, #121b2b 0%, #112432 50%, #112d38 100%) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid rgba(0, 212, 255, 0.30) !important;
+}
+
+body.high-visibility [style*="backdrop-filter"],
+body.high-visibility [style*="rgba(255,255,255,0.0"],
+body.high-visibility [style*="rgba(255,255,255,0.1"],
+body.high-visibility [style*="rgba(255,255,255,0.15"],
+body.high-visibility [style*="rgba(15,23,42,0."] {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+body.high-visibility .dashboard-stat,
+body.high-visibility .stat-card,
+body.high-visibility .info-card,
+body.high-visibility .glass-panel {
+    background: linear-gradient(90deg, #121b2b 0%, #112432 50%, #112d38 100%) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid rgba(0, 212, 255, 0.25) !important;
+}
+
+/* Visibility toggle button */
+#hv-toggle-btn {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.20);
+    color: rgba(255,255,255,0.75);
+    border-radius: 50px;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.8rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.3s ease;
+    line-height: 1;
+}
+
+    #hv-toggle-btn:hover {
+        background: rgba(0, 212, 255, 0.15);
+        border-color: rgba(0, 212, 255, 0.50);
+        color: #00d4ff;
+    }
+
+body.high-visibility #hv-toggle-btn {
+    background: rgba(0, 212, 255, 0.15);
+    border-color: rgba(0, 212, 255, 0.50);
+    color: #00d4ff;
+}

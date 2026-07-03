@@ -1,0 +1,59 @@
+﻿@{
+    Layout = "_Layout";
+}
+
+@section Styles {
+    <style>
+        body {
+            background: #ffffff !important;
+            color: #212529 !important;
+        }
+    </style>
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-primary text-white p-3 text-center">
+                    <h4 class="mb-0">M-Tag Toll Scanner</h4>
+                </div>
+                <div class="card-body p-4">
+                    <p class="text-center text-muted">Scan plate to deduct toll &amp; check delivery info.</p>
+
+                    <form method="post" asp-controller="Admin" asp-action="TollBooth">
+                        @Html.AntiForgeryToken()
+                        <div class="input-group mb-4">
+                            <input type="text" name="plateNumber" class="form-control"
+                                   placeholder="Enter Plate Number"
+                                   value="@ViewBag.PlateNumber" required />
+                            <button type="submit" class="btn btn-dark">Scan</button>
+                        </div>
+                    </form>
+
+                    @if (ViewBag.ScanSuccess == true)
+                    {
+                        <div class="border rounded p-3 bg-light">
+                            <h6 class="fw-bold border-bottom pb-2">User & Delivery Details</h6>
+                            <p class="small mb-1"><strong>M-Tag ID:</strong> @ViewBag.MTagID</p>
+                            <p class="small mb-1"><strong>Phone:</strong> @ViewBag.Phone</p>
+                            <p class="small mb-1">
+                                <strong>Option:</strong>
+                                <span class="badge bg-info text-dark">@ViewBag.Option</span>
+                            </p>
+                            <p class="small mb-3"><strong>Address:</strong> @ViewBag.Address</p>
+                            <div class="alert alert-success py-2 text-center">
+                                <span class="fw-bold">Toll Deducted: PKR 120</span><br />
+                                <small>Remaining Balance: PKR @ViewBag.RemBalance</small>
+                            </div>
+                        </div>
+                    }
+
+                    <div class="text-center mt-3">
+                        <a asp-controller="Admin" asp-action="Dashboard" class="btn btn-outline-secondary btn-sm">Back to Dashboard</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

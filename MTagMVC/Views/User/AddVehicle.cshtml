@@ -1,0 +1,684 @@
+﻿@{
+    Layout = "_Layout";
+}
+
+@section Styles {
+    <style>
+        .glass-wrapper {
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('/images/dfff.jpg') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            padding-top: 50px;
+            padding-bottom: 50px;
+        }
+
+        .glass-card {
+            background: rgba(255,255,255,0.1) !important;
+            backdrop-filter: blur(20px) saturate(160%) !important;
+            border: 1px solid rgba(255,255,255,0.2) !important;
+            border-radius: 20px !important;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4) !important;
+            color: white;
+        }
+
+        .glass-header {
+            background: rgba(0,0,0,0.3) !important;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px 20px 0 0 !important;
+        }
+
+        .glass-input {
+            background: rgba(0,0,0,0.4) !important;
+            border: 1px solid rgba(255,255,255,0.2) !important;
+            color: white !important;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+            .glass-input::placeholder {
+                color: rgba(255,255,255,0.4) !important;
+            }
+
+            .glass-input:focus {
+                background: rgba(0,0,0,0.6) !important;
+                border-color: #00d4ff !important;
+                box-shadow: 0 0 10px rgba(0,212,255,0.3) !important;
+                outline: none;
+            }
+
+            .glass-input:-webkit-autofill,
+            .glass-input:-webkit-autofill:focus {
+                -webkit-text-fill-color: white !important;
+                -webkit-box-shadow: 0 0 0px 1000px rgba(0,0,0,0.7) inset !important;
+            }
+
+        select.glass-input option {
+            background: #1a1a1a;
+            color: white;
+        }
+
+        .btn-teal-glass {
+            background: linear-gradient(135deg, #0891b2, #00d4ff) !important;
+            border: none !important;
+            color: white !important;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+            .btn-teal-glass:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(0,212,255,0.4) !important;
+            }
+
+        .glass-label {
+            color: rgba(255,255,255,0.85);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+        /* OCR / Gemini status boxes */
+        .ocr-status-box {
+            margin-top: 10px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ocr-scanning {
+            background: rgba(0,212,255,0.1);
+            border: 1px solid rgba(0,212,255,0.3);
+            color: #00d4ff;
+        }
+
+        .ocr-valid {
+            background: rgba(0,184,148,0.15);
+            border: 1px solid rgba(0,184,148,0.5);
+            color: #00ffb3;
+        }
+
+        .ocr-invalid {
+            background: rgba(255,77,77,0.12);
+            border: 1px solid rgba(255,77,77,0.4);
+            color: #ff6b6b;
+        }
+
+        .ocr-progress {
+            height: 3px;
+            border-radius: 3px;
+            background: rgba(255,255,255,0.1);
+            margin-top: 8px;
+            overflow: hidden;
+            display: none;
+        }
+
+        .ocr-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg,#00d4ff,#00ffb3);
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 3px;
+        }
+
+        .img-preview {
+            max-height: 120px;
+            border-radius: 8px;
+            border: 1px solid rgba(0,212,255,0.3);
+            margin-top: 8px;
+            display: none;
+            object-fit: cover;
+            width: 100%;
+        }
+        /* field-match badge */
+        .field-match-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 20px;
+            margin-left: 8px;
+            vertical-align: middle;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+            .field-match-badge.show {
+                opacity: 1;
+            }
+
+        .badge-matched {
+            background: rgba(0,255,179,0.15);
+            border: 1px solid rgba(0,255,179,0.4);
+            color: #00ffb3;
+        }
+
+        .badge-mismatch {
+            background: rgba(255,77,77,0.15);
+            border: 1px solid rgba(255,77,77,0.4);
+            color: #ff6b6b;
+        }
+        /* match summary */
+        #matchSummary {
+            display: none;
+            margin-top: 4px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            background: rgba(0,0,0,0.35);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .match-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            font-size: 0.8rem;
+        }
+
+            .match-row:last-child {
+                border-bottom: none;
+            }
+
+        .match-label {
+            color: rgba(255,255,255,0.55);
+        }
+
+        .match-value {
+            font-weight: 700;
+            font-family: monospace;
+            font-size: 0.78rem;
+        }
+
+        .match-ok {
+            color: #00ffb3;
+        }
+
+        .match-fail {
+            color: #ff6b6b;
+        }
+
+        .match-skip {
+            color: rgba(255,255,255,0.3);
+        }
+        /* Gemini verify section */
+        .gemini-section {
+            background: rgba(0,212,255,0.04);
+            border: 1px solid rgba(0,212,255,0.18);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .gemini-section-title {
+            color: #00d4ff;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        #geminiVerifyBtn {
+            background: linear-gradient(135deg, #7c3aed, #a855f7) !important;
+            border: none !important;
+            color: white !important;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+            #geminiVerifyBtn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(168,85,247,0.45) !important;
+            }
+
+            #geminiVerifyBtn:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+    </style>
+}
+
+<div class="glass-wrapper">
+    <div class="container">
+
+        <div class="position-relative">
+            <a asp-controller="User" asp-action="ApplyMTag"
+               class="btn btn-teal-glass px-4 py-2 position-absolute end-0 mt-3 me-4">
+                Apply M-Tag
+            </a>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card glass-card">
+                    <div class="card-header glass-header p-4">
+                        <h4 class="mb-0 fw-bold text-info" style="text-shadow:0 2px 4px rgba(0,0,0,0.5);">
+                            Register New Vehicle
+                        </h4>
+                    </div>
+                    <div class="card-body p-4 p-md-5">
+                        <form method="post" enctype="multipart/form-data"
+                              asp-controller="User" asp-action="AddVehicle"
+                              id="vehicleForm">
+                            @Html.AntiForgeryToken()
+
+                            <!-- Row 1: Vehicle number + type -->
+                            <div class="row mb-4">
+                                <div class="col-md-6 mb-3 mb-md-0">
+                                    <label class="fw-bold glass-label">Vehicle Number</label>
+                                    <input type="text" name="vehicleNumber" id="vehicleNumber"
+                                           class="form-control glass-input py-2"
+                                           placeholder="ABC-123" required oninput="onFieldChange()" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="fw-bold glass-label">Vehicle Type</label>
+                                    <select name="vehicleType" class="form-select glass-input py-2">
+                                        <option value="Car">Car</option>
+                                        <option value="Bike">Bike</option>
+                                        <option value="Bus">Bus</option>
+                                        <option value="Truck">Truck</option>
+                                        <option value="Wagon">Wagon</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Row 2: Engine + chassis numbers -->
+                            <div class="row mb-4">
+                                <div class="col-md-6 mb-3 mb-md-0">
+                                    <label class="fw-bold glass-label">
+                                        Engine Number
+                                        <span class="field-match-badge" id="engineBadge"></span>
+                                    </label>
+                                    <input type="text" name="engineNumber" id="engineNumber"
+                                           class="form-control glass-input py-2"
+                                           placeholder="e.g. 4G63-AB12345" oninput="onFieldChange()" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="fw-bold glass-label">
+                                        Chassis Number
+                                        <span class="field-match-badge" id="chassisBadge"></span>
+                                    </label>
+                                    <input type="text" name="chassisNumber" id="chassisNumber"
+                                           class="form-control glass-input py-2"
+                                           placeholder="e.g. JA4MT31H9XP012345" oninput="onFieldChange()" />
+                                </div>
+                            </div>
+
+                            <!-- Match summary (shown after reg-card OCR) -->
+                            <div id="matchSummary" class="mb-4">
+                                <p class="mb-2 small fw-bold" style="color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:0.5px;">
+                                    🔎 Field Verification Against Registration Card
+                                </p>
+                                <div class="match-row">
+                                    <span class="match-label">Engine Number</span>
+                                    <span class="match-value" id="engineMatchVal">—</span>
+                                </div>
+                                <div class="match-row">
+                                    <span class="match-label">Chassis Number</span>
+                                    <span class="match-value" id="chassisMatchVal">—</span>
+                                </div>
+                                <div class="match-row">
+                                    <span class="match-label">Vehicle / Plate No.</span>
+                                    <span class="match-value" id="vehicleMatchVal">—</span>
+                                </div>
+                            </div>
+
+                            <!-- Row 3: City + registration card upload -->
+                            <div class="row mb-4">
+                                <div class="col-md-6 mb-3 mb-md-0">
+                                    <label class="fw-bold glass-label">Registration City</label>
+                                    <input type="text" name="regCity" class="form-control glass-input py-2"
+                                           placeholder="e.g., Islamabad" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="fw-bold glass-label" style="color:#ff6b6b !important;">
+                                        Upload Registration Card
+                                    </label>
+                                    <input type="file" name="fileRegCard" id="regCardInput"
+                                           class="form-control glass-input py-2" accept="image/*" required
+                                           onchange="validateRegCard(this)" />
+                                    <img id="regCardPreview" class="img-preview" alt="Registration Card Preview" />
+                                    <div class="ocr-progress" id="regProgress"><div class="ocr-progress-bar" id="regProgressBar"></div></div>
+                                    <div class="ocr-status-box" id="regStatus">
+                                        <span id="regStatusIcon"></span>
+                                        <span id="regStatusText"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ═══════════════════════════════════════════════════════════
+                                 GEMINI VISION SECTION — engine & chassis photos
+                            ════════════════════════════════════════════════════════════ -->
+                            <div class="gemini-section">
+                                <p class="gemini-section-title">🔬 Physical Number Verification (AI Vision)</p>
+
+                                <div class="row mb-3">
+                                    <!-- Engine photo -->
+                                    <div class="col-md-6 mb-3 mb-md-0">
+                                        <label class="fw-bold glass-label" style="color:#a78bfa !important;">
+                                            Engine Number Photo
+                                        </label>
+                                        <input type="file" name="fileEnginePhoto" id="enginePhotoInput"
+                                               class="form-control glass-input py-2" accept="image/*" required
+                                               onchange="previewPhoto(this, 'enginePhotoPreview')" />
+                                        <img id="enginePhotoPreview" class="img-preview" alt="Engine Number Photo" />
+                                        <p class="mt-1 mb-0" style="color:rgba(255,255,255,0.4);font-size:0.75rem;">
+                                            Close-up of stamped engine number on metal block
+                                        </p>
+                                    </div>
+                                    <!-- Chassis photo -->
+                                    <div class="col-md-6">
+                                        <label class="fw-bold glass-label" style="color:#a78bfa !important;">
+                                            Chassis Number Photo
+                                        </label>
+                                        <input type="file" name="fileChassisPhoto" id="chassisPhotoInput"
+                                               class="form-control glass-input py-2" accept="image/*" required
+                                               onchange="previewPhoto(this, 'chassisPhotoPreview')" />
+                                        <img id="chassisPhotoPreview" class="img-preview" alt="Chassis Number Photo" />
+                                        <p class="mt-1 mb-0" style="color:rgba(255,255,255,0.4);font-size:0.75rem;">
+                                            Close-up of stamped chassis number on frame
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Verify button -->
+                                <button type="button" id="geminiVerifyBtn"
+                                        class="btn w-100 py-2 mb-3" onclick="runGeminiVerify()" disabled>
+                                    🤖 Verify Engine &amp; Chassis Photos with AI
+                                </button>
+
+                                <!-- Gemini result -->
+                                <div class="ocr-status-box" id="geminiStatus">
+                                    <span id="geminiStatusIcon"></span>
+                                    <span id="geminiStatusText"></span>
+                                </div>
+
+                                <!-- Gemini detail rows -->
+                                <div id="geminiDetails" style="display:none; margin-top:10px;">
+                                    <div class="match-row">
+                                        <span class="match-label">Engine Photo</span>
+                                        <span class="match-value" id="geminiEngineVal">—</span>
+                                    </div>
+                                    <div class="match-row">
+                                        <span class="match-label">Chassis Photo</span>
+                                        <span class="match-value" id="geminiChassisVal">—</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- END GEMINI SECTION -->
+                            <!-- OCR info note -->
+                            <div class="mb-4 p-3 rounded" style="background:rgba(0,212,255,0.05);border:1px solid rgba(0,212,255,0.15);">
+                                <p class="mb-0 small" style="color:rgba(255,255,255,0.55);">
+                                    🤖 <strong style="color:#00d4ff;">Smart Check:</strong>
+                                    Our AI scans your registration card to verify it's a valid vehicle document <em>and</em>
+                                    cross-checks your entered Engine &amp; Chassis numbers against the card.
+                                    Fill in the fields <strong>before</strong> uploading for best results.
+                                </p>
+                            </div>
+
+                            <button type="submit" id="saveBtn"
+                                    class="btn btn-teal-glass w-100 py-3 mb-3 shadow-sm" disabled>
+                                Save Vehicle
+                            </button>
+
+                            <p id="saveHint" class="text-center" style="color:rgba(255,165,0,0.8);font-size:0.78rem;">
+                                ⚠️ Please complete all three verifications (registration card + engine + chassis photos) before saving.
+                            </p>
+
+                            <div class="text-center">
+                                <a asp-controller="User" asp-action="Dashboard"
+                                   class="text-info text-decoration-none small fw-bold">
+                                    ← Back to Dashboard
+                                </a>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
+    <script>
+        // ── Global state ──────────────────────────────────────────────────────────────
+        var regCardVerified  = false;
+        var geminiVerified   = false;
+        var lastOcrText      = '';
+
+        // ── Enable / disable Save button ─────────────────────────────────────────────
+        function refreshSaveBtn() {
+            var ok = regCardVerified && geminiVerified;
+            document.getElementById('saveBtn').disabled = !ok;
+            document.getElementById('saveHint').style.display = ok ? 'none' : 'block';
+        }
+
+        // ── Enable Gemini verify button when both photos are chosen ───────────────────
+        function previewPhoto(input, previewId) {
+            if (!input.files || !input.files[0]) return;
+            var preview = document.getElementById(previewId);
+            preview.src = URL.createObjectURL(input.files[0]);
+            preview.style.display = 'block';
+            // Re-evaluate whether Gemini verify button should unlock
+            var eFile = document.getElementById('enginePhotoInput').files;
+            var cFile = document.getElementById('chassisPhotoInput').files;
+            document.getElementById('geminiVerifyBtn').disabled = !(eFile && eFile.length && cFile && cFile.length);
+            // Reset any previous Gemini result when a new photo is chosen
+            geminiVerified = false;
+            document.getElementById('geminiStatus').style.display = 'none';
+            document.getElementById('geminiDetails').style.display = 'none';
+            refreshSaveBtn();
+        }
+
+        // ── Status helper ─────────────────────────────────────────────────────────────
+        function showStatus(boxId, iconId, textId, type, icon, text) {
+            var box = document.getElementById(boxId);
+            box.className = 'ocr-status-box ' + type;
+            box.style.display = 'flex';
+            document.getElementById(iconId).innerText = icon;
+            document.getElementById(textId).innerText = text;
+        }
+
+        // ── Registration card OCR helpers (unchanged logic) ───────────────────────────
+        function setRegProgress(pct) {
+            var bar  = document.getElementById('regProgressBar');
+            var wrap = document.getElementById('regProgress');
+            wrap.style.display = 'block';
+            bar.style.width = pct + '%';
+            if (pct >= 100) setTimeout(function(){ wrap.style.display='none'; }, 600);
+        }
+
+        function isRegCardValid(text) {
+            var t = text.toUpperCase();
+            if (/[A-Z]{2,4}[\s\-]\d{3,4}/.test(t)) return { valid:true, reason:"Vehicle plate number pattern detected." };
+            var keywords = ["REGISTRATION","ENGINE","CHASSIS","OWNER","VEHICLE","MOTOR","MAKE","MODEL",
+                            "COLOUR","COLOR","EXCISE","AUTHORITY","ISLAMABAD","LAHORE","KARACHI","PESHAWAR",
+                            "MULTAN","RAWALPINDI","PUNJAB","SINDH","KPK","FAISALABAD","MANUFACTURER",
+                            "YEAR","CAPACITY","BOOK","TOKEN","TAX"];
+            var score = 0;
+            keywords.forEach(function(k){ if(t.indexOf(k)>=0) score++; });
+            if (score>=3) return {valid:true,  reason:"Vehicle registration document keywords confirmed."};
+            if (score===2) return {valid:true,  reason:"Registration document partially verified."};
+            if (score===1) return {valid:false, reason:"Partial match — upload a clearer registration card image."};
+            return {valid:false, reason:"Could not verify as a registration card."};
+        }
+
+        function normalise(s){ return (s||'').toUpperCase().replace(/[\s\-\.]/g,''); }
+
+        function foundInOcr(value, ocrText) {
+            if (!value || value.trim()==='') return null;
+            var v=normalise(value), t=normalise(ocrText);
+            if(t.indexOf(v)>=0) return true;
+            var sub=v.replace(/0/g,'O').replace(/1/g,'I').replace(/5/g,'S').replace(/8/g,'B');
+            if(t.indexOf(sub)>=0) return true;
+            if(v.length>=6){
+                var chunks=[], sz=4;
+                for(var i=0;i<=v.length-sz;i++) chunks.push(v.substring(i,i+sz));
+                var hits=chunks.filter(function(c){return t.indexOf(c)>=0;}).length;
+                if(hits/chunks.length>=0.7) return true;
+            }
+            return false;
+        }
+
+        function runFieldChecks(ocrText) {
+            var ev=document.getElementById('engineNumber').value.trim();
+            var cv=document.getElementById('chassisNumber').value.trim();
+            var vv=document.getElementById('vehicleNumber').value.trim();
+            var r={engine:foundInOcr(ev,ocrText), chassis:foundInOcr(cv,ocrText), vehicle:foundInOcr(vv,ocrText)};
+            updateBadge('engineBadge',  r.engine,  ev);
+            updateBadge('chassisBadge', r.chassis, cv);
+            updateSummaryRow('engineMatchVal',  r.engine,  ev);
+            updateSummaryRow('chassisMatchVal', r.chassis, cv);
+            updateSummaryRow('vehicleMatchVal', r.vehicle, vv);
+            document.getElementById('matchSummary').style.display='block';
+            return Object.values(r).filter(function(x){return x===false;}).length===0;
+        }
+
+        function updateBadge(id,result,value){
+            var el=document.getElementById(id);
+            if(result===null||!value){el.className='field-match-badge';return;}
+            el.className='field-match-badge show '+(result?'badge-matched':'badge-mismatch');
+            el.innerText=result?'✓ Matched':'✗ Mismatch';
+        }
+
+        function updateSummaryRow(id,result,value){
+            var el=document.getElementById(id);
+            if(result===null||!value){el.innerText='— (not entered)';el.className='match-value match-skip';}
+            else if(result===true){el.innerText='✓ Found on card';el.className='match-value match-ok';}
+            else{el.innerText='✗ Not found on card';el.className='match-value match-fail';}
+        }
+
+        function onFieldChange(){
+            if(!lastOcrText) return;
+            var passed=runFieldChecks(lastOcrText);
+            if(passed){
+                regCardVerified=true;
+                showStatus('regStatus','regStatusIcon','regStatusText','ocr-valid','✅','Document verified & all entered fields matched.');
+            } else {
+                regCardVerified=false;
+                showStatus('regStatus','regStatusIcon','regStatusText','ocr-invalid','❌','Field mismatch detected. Check Engine / Chassis / Vehicle numbers.');
+            }
+            refreshSaveBtn();
+        }
+
+        // ── Registration card OCR ─────────────────────────────────────────────────────
+        async function validateRegCard(input) {
+            if(!input.files||!input.files[0]) return;
+            var file=input.files[0];
+            var preview=document.getElementById('regCardPreview');
+            preview.src=URL.createObjectURL(file);
+            preview.style.display='block';
+            regCardVerified=false; lastOcrText='';
+            refreshSaveBtn();
+            document.getElementById('matchSummary').style.display='none';
+            showStatus('regStatus','regStatusIcon','regStatusText','ocr-scanning','🔍','Scanning registration card... please wait.');
+            setRegProgress(10);
+            try {
+                var result=await Tesseract.recognize(file,'eng',{
+                    logger:function(m){if(m.status==='recognizing text') setRegProgress(Math.round(10+m.progress*85));}
+                });
+                setRegProgress(100);
+                lastOcrText=result.data.text||'';
+                var docCheck=isRegCardValid(lastOcrText);
+                if(!docCheck.valid){
+                    showStatus('regStatus','regStatusIcon','regStatusText','ocr-invalid','❌',docCheck.reason);
+                    return;
+                }
+                var allPassed=runFieldChecks(lastOcrText);
+                if(allPassed){
+                    var hasField=['engineNumber','chassisNumber','vehicleNumber'].some(function(id){return document.getElementById(id).value.trim()!=='';});
+                    var msg=hasField?'Document verified & all entered fields matched — '+docCheck.reason:docCheck.reason+' (Fill Engine/Chassis fields to cross-verify.)';
+                    showStatus('regStatus','regStatusIcon','regStatusText','ocr-valid','✅',msg);
+                    regCardVerified=true;
+                } else {
+                    showStatus('regStatus','regStatusIcon','regStatusText','ocr-invalid','❌','Field mismatch: one or more entered numbers not found on the registration card.');
+                    regCardVerified=false;
+                }
+            } catch(err) {
+                setRegProgress(100);
+                showStatus('regStatus','regStatusIcon','regStatusText','ocr-invalid','⚠️','Scan unavailable. Admin will verify manually.');
+                regCardVerified=true; lastOcrText='';
+            }
+            refreshSaveBtn();
+        }
+
+        // ── Gemini Vision verification ────────────────────────────────────────────────
+        async function runGeminiVerify() {
+            var engineFile  = document.getElementById('enginePhotoInput').files[0];
+            var chassisFile = document.getElementById('chassisPhotoInput').files[0];
+            var engineNum   = document.getElementById('engineNumber').value.trim();
+            var chassisNum  = document.getElementById('chassisNumber').value.trim();
+
+            if (!engineNum || !chassisNum) {
+                showStatus('geminiStatus','geminiStatusIcon','geminiStatusText','ocr-invalid','⚠️','Please enter Engine and Chassis numbers first.');
+                return;
+            }
+            if (!engineFile || !chassisFile) {
+                showStatus('geminiStatus','geminiStatusIcon','geminiStatusText','ocr-invalid','⚠️','Please upload both engine and chassis photos.');
+                return;
+            }
+
+            var btn = document.getElementById('geminiVerifyBtn');
+            btn.disabled = true;
+            btn.innerText = '⏳ Verifying with AI...';
+            geminiVerified = false;
+            document.getElementById('geminiDetails').style.display = 'none';
+            showStatus('geminiStatus','geminiStatusIcon','geminiStatusText','ocr-scanning','🔬','Sending photos to Gemini Vision AI...');
+
+            try {
+                var fd = new FormData();
+                fd.append('engineNumber',  engineNum);
+                fd.append('chassisNumber', chassisNum);
+                fd.append('fileEnginePhoto',  engineFile,  engineFile.name);
+                fd.append('fileChassisPhoto', chassisFile, chassisFile.name);
+                fd.append('__RequestVerificationToken',
+                    document.querySelector('input[name="__RequestVerificationToken"]').value);
+
+                var resp = await fetch('/User/VerifyVehiclePhotos', { method:'POST', body:fd });
+                var data = await resp.json();
+
+                // Show detail rows
+                var gemDet = document.getElementById('geminiDetails');
+                gemDet.style.display = 'block';
+
+                var eVal = document.getElementById('geminiEngineVal');
+                var cVal = document.getElementById('geminiChassisVal');
+
+                if (data.details && data.details.engine) {
+                    var e = data.details.engine;
+                    eVal.innerText  = e.matches ? ('✓ Matched — ' + e.extractedText) : ('✗ Got: ' + e.extractedText);
+                    eVal.className  = 'match-value ' + (e.matches ? 'match-ok' : 'match-fail');
+                }
+                if (data.details && data.details.chassis) {
+                    var c = data.details.chassis;
+                    cVal.innerText  = c.matches ? ('✓ Matched — ' + c.extractedText) : ('✗ Got: ' + c.extractedText);
+                    cVal.className  = 'match-value ' + (c.matches ? 'match-ok' : 'match-fail');
+                }
+
+                if (data.ok) {
+                    showStatus('geminiStatus','geminiStatusIcon','geminiStatusText','ocr-valid','✅', data.message);
+                    geminiVerified = true;
+                } else {
+                    showStatus('geminiStatus','geminiStatusIcon','geminiStatusText','ocr-invalid','❌', data.message);
+                    geminiVerified = false;
+                }
+            } catch (err) {
+                showStatus('geminiStatus','geminiStatusIcon','geminiStatusText','ocr-invalid','⚠️','AI verification failed. Please try again.');
+                geminiVerified = false;
+            }
+
+            btn.disabled = false;
+            btn.innerText = '🤖 Verify Engine & Chassis Photos with AI';
+            refreshSaveBtn();
+        }
+    </script>
+}

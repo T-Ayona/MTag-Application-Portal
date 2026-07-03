@@ -1,0 +1,796 @@
+﻿@model MTagMVC.Models.DTOs.DashboardDto
+@{
+    Layout = "_Layout";
+}
+
+@section Styles {
+    <style>
+        .dashboard-wrapper {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('/images/ree.jpg') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            width: 100%;
+            padding-bottom: 50px;
+        }
+
+        .portal-title {
+            color: #00d4ff !important;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .welcome-text {
+            color: rgba(255,255,255,0.8) !important;
+        }
+
+        .summary-card {
+            background: rgba(22,78,99,0.5) !important;
+            -webkit-backdrop-filter: blur(25px) saturate(180%);
+            backdrop-filter: blur(25px) saturate(180%);
+            border: 1px solid rgba(135,206,250,0.5) !important;
+            border-radius: 15px !important;
+            color: white !important;
+            padding-top: 10px !important;
+            padding-bottom: 10px !important;
+        }
+
+        .glass-notification {
+            background: rgba(8,145,178,0.25) !important;
+            backdrop-filter: blur(15px) !important;
+            border: 1px solid rgba(0,212,255,0.3) !important;
+            border-radius: 18px;
+            color: #e0f7fa !important;
+            padding-top: 10px !important;
+            padding-bottom: 10px !important;
+        }
+
+        .glass-content-card {
+            background: rgba(255,255,255,0.1) !important;
+            backdrop-filter: blur(20px) saturate(160%) !important;
+            border: 1px solid rgba(255,255,255,0.2) !important;
+            border-radius: 20px !important;
+            color: white !important;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4) !important;
+        }
+
+        .glass-tab-container {
+            background: rgba(255,255,255,0.08) !important;
+            backdrop-filter: blur(15px) saturate(150%) !important;
+            border: 1px solid rgba(255,255,255,0.15) !important;
+            border-radius: 15px;
+            padding: 5px 15px;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+
+        .nav-tabs .nav-link {
+            color: rgba(255,255,255,0.6);
+            border: none;
+            background: transparent !important;
+            transition: all 0.3s ease;
+        }
+
+            .nav-tabs .nav-link:hover {
+                color: #00d4ff !important;
+            }
+
+            .nav-tabs .nav-link.active {
+                background: transparent !important;
+                color: #00d4ff !important;
+                border-bottom: 3px solid #00d4ff !important;
+            }
+
+        .table-glass, .table-glass tr, .table-glass td, .table-glass th {
+            background: transparent !important;
+            color: white !important;
+            border-bottom: 1px solid rgba(255,255,255,0.1) !important;
+        }
+
+            .table-glass th {
+                color: #00d4ff !important;
+                text-transform: uppercase;
+                font-size: 0.85rem;
+            }
+
+        .btn-logout-glass {
+            border: 1px solid #ff4d4d !important;
+            color: #ffffff !important;
+            background: rgba(220,53,69,0.2) !important;
+            backdrop-filter: blur(5px);
+            font-weight: 600 !important;
+        }
+
+            .btn-logout-glass:hover {
+                background: rgba(220,53,69,0.8) !important;
+                transform: scale(1.05);
+            }
+
+        /* ── TAG INSTALLATION STYLES ───────────────────────────── */
+        .install-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin-bottom: 14px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+            .install-step:hover {
+                border-color: rgba(0,212,255,0.35);
+                box-shadow: 0 0 14px rgba(0,212,255,0.12);
+            }
+
+        .step-number {
+            min-width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0891b2, #00d4ff);
+            color: white;
+            font-weight: 900;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 0 10px rgba(0,212,255,0.4);
+        }
+
+        .step-body h6 {
+            color: #00d4ff;
+            font-weight: 700;
+            margin-bottom: 4px;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .step-body p {
+            color: rgba(255,255,255,0.75);
+            font-size: 0.87rem;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .install-warning {
+            background: rgba(255,77,77,0.1);
+            border: 1px solid rgba(255,77,77,0.35);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-bottom: 14px;
+        }
+
+        .install-warning p {
+            color: #ff8080;
+            font-size: 0.85rem;
+            margin-bottom: 0;
+            line-height: 1.6;
+        }
+
+        .install-tip {
+            background: rgba(0,212,255,0.07);
+            border: 1px solid rgba(0,212,255,0.25);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-top: 6px;
+        }
+
+        .install-tip p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.84rem;
+            margin-bottom: 0;
+            line-height: 1.6;
+        }
+
+        .install-section-title {
+            color: #00d4ff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            border-bottom: 1px solid rgba(0,212,255,0.2);
+            padding-bottom: 6px;
+            margin-bottom: 14px;
+            margin-top: 8px;
+        }
+        /* ─────────────────────────────────────────────────────── */
+    </style>
+}
+
+<div class="dashboard-wrapper">
+    <div class="container pt-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom border-white border-opacity-10">
+            <div>
+                <h2 class="fw-bold mb-0 portal-title">User Portal</h2>
+                <span class="welcome-text text-uppercase small fw-bold">
+                    Welcome back, @Model.FullName
+                </span>
+            </div>
+            <a asp-controller="Account" asp-action="Logout" class="btn btn-logout-glass btn-sm px-4 shadow-sm">Secure Logout</a>
+        </div>
+
+        <div id="notificationSection" class="mb-4">
+            @if (Model.Notifications.Any())
+            {
+                @foreach (var notif in Model.Notifications)
+                {
+                    <div class="alert glass-notification border-0 shadow-sm d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <span class="badge bg-info bg-opacity-50 me-2 text-white">Notification</span>
+                            <i class="bi bi-check-circle-fill text-success me-1"></i>
+                            <span class="small fw-bold text-white">@notif.Message</span>
+                            <br />
+                            <span class="text-white-50" style="font-size:10px;">@notif.CreatedAt.ToString("MMM dd, yyyy HH:mm")</span>
+                        </div>
+                        <form method="post" asp-controller="User" asp-action="DismissNotification" style="margin:0;">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="notificationId" value="@notif.NotificationID" />
+                            <button type="submit" style="background: transparent; border: none; color: #FFFFFF; font-size: 1.5rem; line-height: 1; cursor: pointer; padding: 0; filter: drop-shadow(0 0 2px rgba(255,255,255,0.5));">×</button>
+                        </form>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="text-center p-3 glass-content-card mb-4">
+                    <span class="text-white-50 small">All caught up! No new notifications.</span>
+                </div>
+            }
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-4 mb-3">
+                <div class="card summary-card p-3 h-100 border-0">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="text-uppercase small opacity-75">M-Tag Balance</h6>
+                            <h4 class="fw-bold mb-0">PKR @Model.CurrentBalance.ToString("N2")</h4>
+                        </div>
+                        <a asp-controller="User" asp-action="Recharge" class="btn btn-sm btn-light text-dark fw-bold shadow-sm">Top Up</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card summary-card p-3 h-100 border-0">
+                    <h6 class="text-uppercase small opacity-75">Application Status</h6>
+                    <h4 class="fw-bold mb-0">@Model.ApplicationStatus</h4>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card summary-card p-3 h-100 border-0">
+                    <h6 class="text-uppercase small opacity-75">Your M-Tag ID</h6>
+                    <h4 class="fw-bold mb-0">@Model.MTagNumber</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-tab-container">
+            <ul class="nav nav-tabs border-0" id="dashboardTabs" role="tablist" style="margin-bottom:0 !important;">
+                <li class="nav-item">
+                    <button class="nav-link active fw-bold" data-bs-toggle="tab" data-bs-target="#vehicles" type="button">My Garage</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link fw-bold" data-bs-toggle="tab" data-bs-target="#estimator" type="button">Trip Estimator</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link fw-bold" data-bs-toggle="tab" data-bs-target="#actions" type="button">Quick Actions</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link fw-bold" data-bs-toggle="tab" data-bs-target="#support" type="button">Support & Help</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link fw-bold" data-bs-toggle="tab" data-bs-target="#installation" type="button">🏷️ Tag Installation</button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="tab-content">
+
+            <!-- ── MY GARAGE ─────────────────────────────────────────── -->
+            <div class="tab-pane fade show active" id="vehicles">
+                <div class="card glass-content-card p-4 border-0">
+                    <h4 class="fw-bold mb-3 text-white">Registered Vehicles</h4>
+                    <div class="table-responsive">
+                        @if (Model.Vehicles.Any())
+                        {
+                            <table class="table table-glass border-0">
+                                <thead>
+                                    <tr>
+                                        <th>Plate Number</th>
+                                        <th>Type</th>
+                                        <th>City</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var v in Model.Vehicles)
+                                    {
+                                        <tr>
+                                            <td style="color:#00d4ff; font-weight:bold;">@v.VehicleNumber</td>
+                                            <td>@v.VehicleType</td>
+                                            <td>@v.RegCity</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        }
+                        else
+                        {
+                            <div class="text-center p-5 text-white-50">
+                                <div class="fs-1 mb-2">🚗</div>
+                                <p>No vehicles registered yet. Head to "Quick Actions" to add one.</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── TRIP ESTIMATOR ─────────────────────────────────────── -->
+            <div class="tab-pane fade" id="estimator">
+                <div class="card glass-content-card p-4 border-0">
+                    <div class="calc-header fw-bold fs-5 text-white mb-3">🛣️ Advanced Trip Estimator</div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label class="text-info small fw-bold text-uppercase">Vehicle Type</label>
+                            <select id="calcVehicle" class="form-select" style="background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.2);color:white;">
+                                <option value="Car">Car / Jeep</option>
+                                <option value="Wagon">Wagon</option>
+                                <option value="Minibus">Minibus</option>
+                                <option value="Bus">Bus</option>
+                                <option value="Truck">Truck (2/3 Axle)</option>
+                                <option value="ArticulatedTruck">Articulated Truck</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="text-info small fw-bold text-uppercase">From</label>
+                            <select id="calcFrom" class="form-select" style="background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.2);color:white;">
+                                <option>Islamabad</option>
+                                <option>Lahore</option>
+                                <option>Peshawar</option>
+                                <option>Multan</option>
+                                <option>Karachi</option>
+                                <option>Sukkur</option>
+                                <option>Faisalabad</option>
+                                <option>Mansehra</option>
+                                <option>D.I. Khan</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="text-info small fw-bold text-uppercase">To</label>
+                            <select id="calcTo" class="form-select" style="background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.2);color:white;">
+                                <option>Lahore</option>
+                                <option>Islamabad</option>
+                                <option>Peshawar</option>
+                                <option>Multan</option>
+                                <option>Karachi</option>
+                                <option>Sukkur</option>
+                                <option>Faisalabad</option>
+                                <option>Mansehra</option>
+                                <option>D.I. Khan</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="tripType" id="rbOneWay" value="one" checked />
+                                <label class="form-check-label text-white" for="rbOneWay">One Way</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="tripType" id="rbRoundTrip" value="round" />
+                                <label class="form-check-label text-white" for="rbRoundTrip">Round Trip</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="chkNoMTag" />
+                                <label class="form-check-label fw-bold" for="chkNoMTag" style="color:#ff4d4d;">
+                                    Traveling without an active M-Tag (50% Fine Applied)
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="chkAdventure" onchange="toggleAdventureMode()" />
+                            <label class="form-check-label text-white fw-bold" for="chkAdventure">
+                                Enable Adventure Mode (Multi-City Journey)
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="adventureModeUI" style="display:none;" class="mb-3 p-3 rounded" style="border:1px solid rgba(0,212,255,0.3);">
+                        <label class="text-info small fw-bold text-uppercase">Add Cities to Journey</label>
+                        <div class="d-flex gap-2 mb-2">
+                            <select id="ddlAddCity" class="form-select" style="background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.2);color:white;">
+                                <option>Islamabad</option>
+                                <option>Lahore</option>
+                                <option>Peshawar</option>
+                                <option>Multan</option>
+                                <option>Karachi</option>
+                                <option>Sukkur</option>
+                                <option>Faisalabad</option>
+                                <option>Mansehra</option>
+                                <option>D.I. Khan</option>
+                            </select>
+                            <button type="button" onclick="addCityToJourney()" class="btn btn-sm px-3 fw-bold" style="background:rgba(0,212,255,0.3);border:1px solid #00d4ff;color:white;">+ ADD</button>
+                        </div>
+                        <div id="cityBadgeContainer" class="d-flex flex-wrap gap-2 mb-2"></div>
+                    </div>
+
+                    <div id="calcErrorMsg" class="text-danger fw-bold small mb-2" style="display:none;"></div>
+
+                    <button type="button" onclick="runCalculation()" class="btn fw-bold w-100 py-2 mb-3"
+                            style="background:linear-gradient(135deg,rgba(0,212,255,0.3),rgba(0,212,255,0.1));border:1px solid #00d4ff;color:#00d4ff;border-radius:50px;text-transform:uppercase;letter-spacing:1px;transition:0.3s;"
+                            onmouseover="this.style.background='rgba(0,212,255,0.4)';this.style.color='white';"
+                            onmouseout="this.style.background='linear-gradient(135deg,rgba(0,212,255,0.3),rgba(0,212,255,0.1))';this.style.color='#00d4ff';">
+                        CALCULATE TOTAL COST
+                    </button>
+
+                    <div id="calcResultPanel" style="display:none; background:rgba(0,0,0,0.4); border-radius:15px; border-left:4px solid #00d4ff; padding:20px; margin-top:10px;">
+                        <div id="surchargeChip" class="fw-bold mb-2" style="color:#ff4d4d; display:none;"></div>
+                        <div class="text-secondary small mb-1">Total Estimated Cost</div>
+                        <div id="resultTotal" class="fw-bold mb-3" style="font-size:2rem; color:#00d4ff;"></div>
+                        <div class="d-flex justify-content-between text-white small mb-3 pb-3" style="border-bottom:1px solid rgba(255,255,255,0.1);">
+                            <span>🗺️ <span id="resultRoute"></span></span>
+                            <span>📏 <span id="resultDistance"></span></span>
+                            <span>⏱️ <span id="resultTime"></span></span>
+                        </div>
+                        <div id="legBreakdown"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── QUICK ACTIONS ──────────────────────────────────────── -->
+            <div class="tab-pane fade" id="actions">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <div class="card h-100 glass-content-card p-4 border-0">
+                            <h5 class="fw-bold">Add Vehicle</h5>
+                            <p class="text-white-50 small">Register a new car.</p>
+                            <a asp-controller="User" asp-action="AddVehicle" class="btn btn-outline-info mt-auto">Add Now</a>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card h-100 glass-content-card p-4 border-0 border-start border-info border-4">
+                            <h5 class="fw-bold">Request M-Tag</h5>
+                            <p class="text-white-50 small">Apply for a sticker.</p>
+                            <a asp-controller="User" asp-action="ApplyMTag" class="btn btn-info text-white mt-auto">Apply Now</a>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card h-100 glass-content-card p-4 border-0 border-start border-success border-4">
+                            <h5 class="fw-bold text-success">Recharge</h5>
+                            <p class="text-white-50 small">Instant top-up.</p>
+                            <a asp-controller="User" asp-action="Recharge" class="btn btn-success mt-auto text-white">Top Up</a>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card h-100 glass-content-card p-4 border-0 border-start border-info border-4">
+                            <h5 class="fw-bold text-info">History</h5>
+                            <p class="text-white-50 small">View logs.</p>
+                            <a asp-controller="User" asp-action="TransactionHistory" class="btn btn-outline-info mt-auto">View Logs</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── SUPPORT & HELP ─────────────────────────────────────── -->
+            <div class="tab-pane fade" id="support">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="card glass-content-card p-4 h-100 border-0">
+                            <h5 class="fw-bold">Contact Us</h5>
+                            <p class="text-white-50 small">Reach our support team directly.</p>
+                            <a asp-controller="Home" asp-action="ContactUs" class="btn btn-outline-light w-100 mt-auto">Help Center</a>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card glass-content-card p-4 h-100 border-0 border-start border-danger border-4">
+                            <h5 class="fw-bold text-danger">Complaint</h5>
+                            <p class="text-white-50 small">File a formal complaint.</p>
+                            <a asp-controller="User" asp-action="RegisterComplaint" class="btn btn-danger w-100 mt-auto text-white">File Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── TAG INSTALLATION ───────────────────────────────────── -->
+            <div class="tab-pane fade" id="installation">
+                <div class="card glass-content-card p-4 border-0">
+
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <div style="font-size:2rem;">🏷️</div>
+                        <div>
+                            <h4 class="fw-bold mb-0 text-white">M-Tag Installation Guide</h4>
+                            <p class="mb-0 small" style="color:rgba(255,255,255,0.5);">Follow these steps carefully to install your M-Tag sticker on your windscreen.</p>
+                        </div>
+                    </div>
+
+                    <!-- WARNING FIRST -->
+                    <div class="install-warning">
+                        <p>
+                            ⚠️ <strong style="color:#ff6b6b;">Important:</strong>
+                            The M-Tag sticker is a <strong>one-time use</strong> item. Once peeled and applied, it cannot be removed and reused.
+                            Attempting to remove it will destroy the chip inside. Install only after you have confirmed all your vehicle details are correct in the portal.
+                        </p>
+                    </div>
+
+                    <!-- BEFORE YOU BEGIN -->
+                    <div class="install-section-title">📋 Before You Begin</div>
+
+                    <div class="install-step">
+                        <div class="step-number">1</div>
+                        <div class="step-body">
+                            <h6>Verify Your M-Tag ID</h6>
+                            <p>Before installing, check that your M-Tag ID shown on this dashboard matches the ID printed on your sticker envelope. If they do not match, do not install and contact support immediately.</p>
+                        </div>
+                    </div>
+
+                    <div class="install-step">
+                        <div class="step-number">2</div>
+                        <div class="step-body">
+                            <h6>Clean the Windscreen Surface</h6>
+                            <p>Use a clean dry cloth to thoroughly wipe the inside of your windscreen where the tag will be placed. Remove any dust, grease, or moisture. The surface must be completely clean and dry for the sticker to bond properly. Do not use wet cloths or glass cleaner spray immediately before applying.</p>
+                        </div>
+                    </div>
+
+                    <div class="install-step">
+                        <div class="step-number">3</div>
+                        <div class="step-body">
+                            <h6>Choose the Correct Position</h6>
+                            <p>
+                                The M-Tag must be placed on the <strong style="color:#00d4ff;">inside of the windscreen</strong> (not outside) in the <strong style="color:#00d4ff;">top centre area</strong>, just below the rear-view mirror.
+                                This position ensures the RFID scanner at the toll plaza can read the tag clearly without obstruction.
+                                Do not place it behind tinted areas, sun strips, or any metallic film on the glass.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- INSTALLATION STEPS -->
+                    <div class="install-section-title mt-2">🔧 Installation Steps</div>
+
+                    <div class="install-step">
+                        <div class="step-number">4</div>
+                        <div class="step-body">
+                            <h6>Peel the Backing Slowly</h6>
+                            <p>Hold the sticker with the printed side facing you. Carefully peel the white paper backing from one corner — go slowly and evenly. Do not touch the adhesive side with your fingers as oils from skin reduce sticking strength.</p>
+                        </div>
+                    </div>
+
+                    <div class="install-step">
+                        <div class="step-number">5</div>
+                        <div class="step-body">
+                            <h6>Apply to the Inside of the Windscreen</h6>
+                            <p>Press the adhesive side firmly against the inside of the windscreen at the chosen position. Start from the centre and press outward to avoid air bubbles. Apply firm, even pressure for at least <strong style="color:#00d4ff;">10 to 15 seconds</strong> across the entire surface of the sticker.</p>
+                        </div>
+                    </div>
+
+                    <div class="install-step">
+                        <div class="step-number">6</div>
+                        <div class="step-body">
+                            <h6>Check for Air Bubbles</h6>
+                            <p>If small air bubbles appear, gently press them toward the edges using a soft card (like a credit card). Do not use sharp objects. A few very small bubbles are acceptable and will not affect the tag's reading ability.</p>
+                        </div>
+                    </div>
+
+                    <div class="install-step">
+                        <div class="step-number">7</div>
+                        <div class="step-body">
+                            <h6>Allow Bonding Time</h6>
+                            <p>Leave the vehicle parked for at least <strong style="color:#00d4ff;">30 minutes</strong> after installation before driving through a toll plaza. This allows the adhesive to fully bond to the glass surface, especially in cold weather.</p>
+                        </div>
+                    </div>
+
+                    <!-- AFTER INSTALLATION -->
+                    <div class="install-section-title mt-2">✅ After Installation</div>
+
+                    <div class="install-step">
+                        <div class="step-number">8</div>
+                        <div class="step-body">
+                            <h6>Test at a Toll Plaza</h6>
+                            <p>On your first motorway trip, approach the M-Tag lane slowly. The green light and beep at the barrier confirm your tag was read successfully. If the barrier does not open or a red light shows, move to a manual lane and contact support using the Complaint section on this portal.</p>
+                        </div>
+                    </div>
+
+                    <div class="install-step">
+                        <div class="step-number">9</div>
+                        <div class="step-body">
+                            <h6>Keep Your Balance Topped Up</h6>
+                            <p>The M-Tag lane will not open if your wallet balance is insufficient. Always maintain a balance of at least <strong style="color:#00d4ff;">PKR 500</strong> before entering a motorway. You can recharge anytime from the Quick Actions tab or the Top Up button above.</p>
+                        </div>
+                    </div>
+
+                    <!-- TIPS BOX -->
+                    <div class="install-tip">
+                        <p>
+                            💡 <strong style="color:#00d4ff;">Helpful Tips:</strong><br>
+                            • The M-Tag works in all weather conditions including rain.<br>
+                            • Do not cover the tag with any sticker, paper, or object.<br>
+                            • If your windscreen is replaced, inform NHA and request a replacement tag — the old chip will be deactivated.<br>
+                            • The tag is linked to your registered vehicle's plate number. Do not transfer it to another vehicle.<br>
+                            • For any issues, use the <strong>Support &amp; Help</strong> tab to contact our team or file a complaint.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+            <!-- ── END TAG INSTALLATION ───────────────────────────────── -->
+
+        </div><!-- /tab-content -->
+    </div><!-- /container -->
+</div><!-- /dashboard-wrapper -->
+
+@section Scripts {
+    <script>
+        var adventureCities = [];
+
+        var vehicleIndex = { "Car":0,"Wagon":1,"Minibus":2,"Bus":3,"Truck":4,"ArticulatedTruck":5 };
+
+        var segments = {
+            "M-1":  { tolls:[700,1050,1450,2050,2650,3300],  km:157,  desc:"Islamabad – Peshawar" },
+            "M-2":  { tolls:[1800,2700,3900,6100,7900,10200],km:375,  desc:"Islamabad – Lahore" },
+            "M-3":  { tolls:[1000,1500,2150,3100,3950,4900], km:230,  desc:"Lahore – Abdul Hakeem" },
+            "M-4":  { tolls:[1300,1950,2850,3950,5200,6400], km:306,  desc:"Pindi Bhattian – Multan" },
+            "M-5":  { tolls:[1500,2150,3150,4550,5850,7150], km:392,  desc:"Multan – Sukkur" },
+            "M-9":  { tolls:[900,1350,1950,2800,3600,4400],  km:136,  desc:"Hyderabad – Karachi" },
+            "M-14": { tolls:[800,1350,1800,2750,3500,4150],  km:280,  desc:"Hakla – D.I. Khan" },
+            "E-35": { tolls:[350,550,750,1100,1450,1750],    km:115,  desc:"Hassanabdal – Mansehra" }
+        };
+
+        var routeMap = {
+            "Islamabad|Peshawar":  ["M-1"],
+            "Islamabad|Lahore":    ["M-2"],
+            "Islamabad|Mansehra":  ["E-35"],
+            "Islamabad|D.I. Khan": ["M-14"],
+            "Lahore|Faisalabad":   ["M-3"],
+            "Multan|Sukkur":       ["M-5"],
+            "Sukkur|Karachi":      ["M-9"],
+            "Islamabad|Faisalabad":["M-2","M-3"],
+            "Islamabad|Multan":    ["M-2","M-4"],
+            "Peshawar|Lahore":     ["M-1","M-2"],
+            "Peshawar|D.I. Khan":  ["M-1","M-14"],
+            "Lahore|Multan":       ["M-3","M-4"],
+            "Faisalabad|Multan":   ["M-4"],
+            "Multan|Karachi":      ["M-5","M-9"],
+            "Mansehra|Peshawar":   ["E-35","M-1"],
+            "Islamabad|Sukkur":    ["M-2","M-4","M-5"],
+            "Peshawar|Multan":     ["M-1","M-2","M-4"],
+            "Lahore|Sukkur":       ["M-3","M-4","M-5"],
+            "Faisalabad|Sukkur":   ["M-4","M-5"],
+            "Islamabad|Karachi":   ["M-2","M-4","M-5","M-9"],
+            "Peshawar|Sukkur":     ["M-1","M-2","M-4","M-5"],
+            "Lahore|Karachi":      ["M-3","M-4","M-5","M-9"],
+            "Faisalabad|Karachi":  ["M-4","M-5","M-9"],
+            "Peshawar|Karachi":    ["M-1","M-2","M-4","M-5","M-9"]
+        };
+
+        function getRoute(from, to) {
+            var key = from + "|" + to;
+            if (routeMap[key]) return routeMap[key];
+            var rev = to + "|" + from;
+            if (routeMap[rev]) return routeMap[rev];
+            return null;
+        }
+
+        function buildLeg(from, to, vehicle) {
+            var segs = getRoute(from, to);
+            if (!segs) return null;
+            var idx = vehicleIndex[vehicle] || 0;
+            var toll = 0, km = 0;
+            segs.forEach(function(s) { toll += segments[s].tolls[idx]; km += segments[s].km; });
+            return { from: from, to: to, segs: segs, toll: toll, km: km };
+        }
+
+        function formatTime(hrs) {
+            var h = Math.floor(hrs), m = Math.round((hrs - h) * 60);
+            return h + "h " + m + "m";
+        }
+
+        function showError(msg) {
+            var el = document.getElementById('calcErrorMsg');
+            el.innerHTML = msg; el.style.display = 'block';
+            document.getElementById('calcResultPanel').style.display = 'none';
+        }
+
+        function toggleAdventureMode() {
+            var on = document.getElementById('chkAdventure').checked;
+            document.getElementById('adventureModeUI').style.display = on ? 'block' : 'none';
+            document.getElementById('calcFrom').closest('.col-md-4').style.display = on ? 'none' : 'block';
+            document.getElementById('calcTo').closest('.col-md-4').style.display = on ? 'none' : 'block';
+        }
+
+        function addCityToJourney() {
+            var city = document.getElementById('ddlAddCity').value;
+            adventureCities.push(city);
+            renderCityBadges();
+        }
+
+        function renderCityBadges() {
+            var c = document.getElementById('cityBadgeContainer');
+            c.innerHTML = '';
+            adventureCities.forEach(function(city, i) {
+                c.innerHTML += '<span style="background:rgba(0,212,255,0.2);border:1px solid #00d4ff;padding:6px 12px;border-radius:20px;color:white;font-size:0.85rem;">' +
+                    city + ' <span onclick="removeCityFromJourney(' + i + ')" style="color:#ff4d4d;cursor:pointer;font-weight:bold;margin-left:6px;">✖</span></span>';
+            });
+        }
+
+        function removeCityFromJourney(i) {
+            adventureCities.splice(i, 1);
+            renderCityBadges();
+        }
+
+        function runCalculation() {
+            document.getElementById('calcErrorMsg').style.display = 'none';
+            var vehicle = document.getElementById('calcVehicle').value;
+            var noMTag = document.getElementById('chkNoMTag').checked;
+            var isAdventure = document.getElementById('chkAdventure').checked;
+            var isRound = document.getElementById('rbRoundTrip').checked;
+            var multiplier = isRound ? 2 : 1;
+            var legs = [];
+
+            if (isAdventure) {
+                if (adventureCities.length < 2) { showError('Please add at least 2 cities to your journey.'); return; }
+                for (var i = 0; i < adventureCities.length - 1; i++) {
+                    var leg = buildLeg(adventureCities[i], adventureCities[i+1], vehicle);
+                    if (!leg) { showError('No motorway route found: ' + adventureCities[i] + ' → ' + adventureCities[i+1]); return; }
+                    legs.push(leg);
+                }
+            } else {
+                var from = document.getElementById('calcFrom').value;
+                var to = document.getElementById('calcTo').value;
+                if (from === to) { showError('Departure and destination cannot be the same.'); return; }
+                var leg = buildLeg(from, to, vehicle);
+                if (!leg) { showError('No motorway route found between ' + from + ' and ' + to + '.'); return; }
+                legs.push(leg);
+            }
+
+            var baseToll = 0, totalKm = 0;
+            legs.forEach(function(l) { baseToll += l.toll; totalKm += l.km; });
+            var beforeSurcharge = baseToll * multiplier;
+            var finalTotal = noMTag ? Math.round(beforeSurcharge * 1.5) : beforeSurcharge;
+            var totalHrs = (totalKm * multiplier) / 110.0;
+
+            var routeLabel = isAdventure
+                ? adventureCities.join(' → ')
+                : (legs[0].from + ' → ' + legs[0].to + (isRound ? ' · Round Trip' : ' · One Way'));
+
+            document.getElementById('resultRoute').innerText = routeLabel;
+            document.getElementById('resultTotal').innerText = 'Rs ' + finalTotal.toLocaleString();
+            document.getElementById('resultDistance').innerText = '~' + (totalKm * multiplier).toLocaleString() + ' km';
+            document.getElementById('resultTime').innerText = formatTime(totalHrs);
+
+            var surchargeEl = document.getElementById('surchargeChip');
+            if (noMTag) {
+                var extra = Math.round(beforeSurcharge * 0.5);
+                surchargeEl.innerText = '⚠️ No M-Tag surcharge (50%) applied: +Rs ' + extra.toLocaleString();
+                surchargeEl.style.display = 'block';
+            } else {
+                surchargeEl.style.display = 'none';
+            }
+
+            var breakdown = '';
+            legs.forEach(function(leg, i) {
+                var legFinal = noMTag ? Math.round(leg.toll * multiplier * 1.5) : leg.toll * multiplier;
+                var segChips = leg.segs.map(function(s) {
+                    return '<span style="background:rgba(0,212,255,0.2);padding:2px 8px;border-radius:5px;font-size:0.75rem;margin-right:4px;">' + s + ' <span style="opacity:.6;font-size:.68rem">(' + segments[s].desc + ')</span></span>';
+                }).join('');
+                breakdown += '<div style="border-bottom:1px solid rgba(255,255,255,0.1);padding:10px 0;">' +
+                    '<div style="display:flex;justify-content:space-between;margin-bottom:5px;">' +
+                    '<div><div style="font-size:.72rem;color:#a0c4d6;margin-bottom:.25rem">Leg ' + (i+1) + ' of ' + legs.length + '</div>' +
+                    '<div style="color:white;font-weight:bold;">' + leg.from + ' → ' + leg.to + '</div></div>' +
+                    '<div style="color:#00d4ff;font-weight:bold;">Rs ' + legFinal.toLocaleString() + '</div></div>' +
+                    '<div style="margin-bottom:5px;">' + segChips + '</div>' +
+                    '<div style="font-size:0.8rem;color:#a0c4d6;display:flex;gap:15px;">' +
+                    '<span>📏 ~' + leg.km + ' km</span><span>⏱ ~' + formatTime(leg.km/110.0) + '</span>' +
+                    (multiplier===2 ? '<span style="color:#00ff88">↔ Round trip included</span>' : '') + '</div></div>';
+            });
+            document.getElementById('legBreakdown').innerHTML = breakdown;
+            document.getElementById('calcResultPanel').style.display = 'block';
+        }
+    </script>
+}

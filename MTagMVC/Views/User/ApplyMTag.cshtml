@@ -1,0 +1,401 @@
+﻿@{
+    Layout = "_Layout";
+    var vehicles = ViewBag.Vehicles as IEnumerable<dynamic> ?? new List<dynamic>();
+}
+
+@section Styles {
+    <style>
+        .glass-wrapper {
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('/images/dfff.jpg') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            padding-top: 50px;
+            padding-bottom: 50px;
+        }
+
+        .glass-card {
+            background: rgba(255,255,255,0.08) !important;
+            backdrop-filter: blur(20px) saturate(160%) !important;
+            border: 1px solid rgba(255,255,255,0.2) !important;
+            border-radius: 16px !important;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4) !important;
+            color: white;
+        }
+
+        .glass-card-success {
+            border-left: 4px solid #00b894 !important;
+            background: linear-gradient(90deg, rgba(0,184,148,0.1), transparent) !important;
+        }
+
+        .glass-card-primary {
+            border-left: 4px solid #00d4ff !important;
+            background: linear-gradient(90deg, rgba(0,212,255,0.1), transparent) !important;
+        }
+
+        .glass-header {
+            background: rgba(0,0,0,0.4) !important;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px 16px 0 0 !important;
+        }
+
+        .glass-input {
+            background: rgba(0,0,0,0.4) !important;
+            border: 1px solid rgba(255,255,255,0.2) !important;
+            color: white !important;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+            .glass-input::placeholder {
+                color: rgba(255,255,255,0.4) !important;
+            }
+
+            .glass-input:focus {
+                background: rgba(0,0,0,0.6) !important;
+                border-color: #00d4ff !important;
+                box-shadow: 0 0 10px rgba(0,212,255,0.3) !important;
+                outline: none;
+            }
+
+            .glass-input:-webkit-autofill, .glass-input:-webkit-autofill:focus {
+                -webkit-text-fill-color: white !important;
+                -webkit-box-shadow: 0 0 0px 1000px rgba(0,0,0,0.7) inset !important;
+            }
+
+        select.glass-input option {
+            background: #1a1a1a;
+            color: white;
+        }
+
+        .radio-glass label {
+            color: white !important;
+            margin-left: 8px;
+            margin-right: 20px;
+            cursor: pointer;
+        }
+
+        .radio-glass input[type="radio"] {
+            cursor: pointer;
+            accent-color: #00d4ff;
+        }
+
+        .btn-teal-glass {
+            background: linear-gradient(135deg, #0891b2, #00d4ff) !important;
+            border: none !important;
+            color: white !important;
+            font-weight: bold;
+            border-radius: 8px;
+            letter-spacing: 1px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+            .btn-teal-glass:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(0,212,255,0.4) !important;
+            }
+
+        .glass-label {
+            color: rgba(255,255,255,0.9);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* OCR Styles */
+        .ocr-status-box {
+            margin-top: 10px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ocr-scanning {
+            background: rgba(0,212,255,0.1);
+            border: 1px solid rgba(0,212,255,0.3);
+            color: #00d4ff;
+        }
+
+        .ocr-valid {
+            background: rgba(0,184,148,0.15);
+            border: 1px solid rgba(0,184,148,0.5);
+            color: #00ffb3;
+        }
+
+        .ocr-invalid {
+            background: rgba(255,77,77,0.12);
+            border: 1px solid rgba(255,77,77,0.4);
+            color: #ff6b6b;
+        }
+
+        .ocr-progress {
+            height: 3px;
+            border-radius: 3px;
+            background: rgba(255,255,255,0.1);
+            margin-top: 8px;
+            overflow: hidden;
+            display: none;
+        }
+
+        .ocr-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #00d4ff, #00ffb3);
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 3px;
+        }
+
+        .img-preview {
+            max-height: 120px;
+            border-radius: 8px;
+            border: 1px solid rgba(0,212,255,0.3);
+            margin-top: 8px;
+            display: none;
+            object-fit: cover;
+            width: 100%;
+        }
+    </style>
+}
+
+<div class="glass-wrapper">
+    <div class="container" style="max-width:1100px;">
+        <div class="row g-4 align-items-start">
+
+            <!-- LEFT PANEL -->
+            <div class="col-lg-4 col-md-5">
+                <div id="pickupInfo" class="card glass-card glass-card-success p-4 text-center mb-3">
+                    <h3 class="fw-bold" style="color:#00b894; text-shadow:0 2px 4px rgba(0,0,0,0.4);">Free Pickup</h3>
+                    <p class="small mb-0" style="color:rgba(255,255,255,0.7);">Self-pickup from our facility is completely free of charge.</p>
+                </div>
+                <div id="deliveryInfo" class="card glass-card glass-card-primary p-4 mb-3" style="display:none;">
+                    <h3 class="fw-bold" style="color:#00d4ff; text-shadow:0 2px 4px rgba(0,0,0,0.4);">Home Delivery</h3>
+                    <p class="small mb-2" style="color:rgba(255,255,255,0.7);">Service Fee: <b class="text-white">PKR 500</b></p>
+                    <hr style="border-color:rgba(255,255,255,0.2);" />
+                    <p class="small mb-1 text-white">1. Send 500 to <b style="color:#00d4ff;">0300-1234567</b></p>
+                    <p class="small mb-0 text-white">2. Enter TID on the right.</p>
+                </div>
+                <div class="card glass-card p-3 mt-3 text-center">
+                    <h6 class="fw-bold mb-2 text-white">Identity Verification</h6>
+                    <p class="small mb-0" style="color:rgba(255,255,255,0.6);">Ensure your CNIC name matches your registration card.</p>
+                </div>
+
+                <!-- OCR Info Card -->
+                <div class="card glass-card p-3 mt-3">
+                    <h6 class="fw-bold mb-2 text-white">
+                        <span style="color:#00d4ff;">🤖</span> Smart Document Check
+                    </h6>
+                    <p class="small mb-0" style="color:rgba(255,255,255,0.6);">
+                        Our AI automatically scans your uploaded CNIC to verify it is a valid identity document before submission.
+                    </p>
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL — FORM -->
+            <div class="col-lg-8 col-md-7">
+                <div class="card glass-card">
+                    <div class="card-header glass-header p-4 d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0 fw-bold text-info" style="text-shadow:0 2px 4px rgba(0,0,0,0.5);">M-Tag Application</h4>
+                        <span class="badge" style="background:rgba(0,212,255,0.2);border:1px solid #00d4ff;color:#00d4ff;">Step 2 of 2</span>
+                    </div>
+                    <div class="card-body p-4 p-md-5">
+                        <form method="post" enctype="multipart/form-data" asp-controller="User" asp-action="ApplyMTag" id="applyForm">
+                            @Html.AntiForgeryToken()
+
+                            <!-- CNIC UPLOAD with OCR -->
+                            <div class="mb-4 p-3 rounded" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);">
+                                <label class="glass-label fw-bold mb-2">Upload CNIC Front Image</label>
+                                <input type="file" name="fuCNIC" id="cnicInput"
+                                       class="form-control glass-input py-2"
+                                       accept="image/*" required
+                                       onchange="validateCNIC(this)" />
+                                <img id="cnicPreview" class="img-preview" alt="CNIC Preview" />
+
+                                <!-- Progress bar -->
+                                <div class="ocr-progress" id="cnicProgress">
+                                    <div class="ocr-progress-bar" id="cnicProgressBar"></div>
+                                </div>
+
+                                <!-- Status message -->
+                                <div class="ocr-status-box" id="cnicStatus">
+                                    <span id="cnicStatusIcon"></span>
+                                    <span id="cnicStatusText"></span>
+                                </div>
+
+                                <small class="mt-2 d-block" style="color:rgba(255,255,255,0.6);">
+                                    Required for verification (JPG, PNG). AI will scan for CNIC authenticity.
+                                </small>
+                            </div>
+
+                            <!-- VEHICLE SELECT -->
+                            <div class="mb-4">
+                                <label class="glass-label fw-bold mb-2">Select Vehicle</label>
+                                <select name="vehicleId" class="form-select glass-input py-2">
+                                    <option value="0">-- Choose your Vehicle --</option>
+                                    @if (ViewBag.Vehicles != null)
+                                    {
+                                        foreach (var v in ViewBag.Vehicles)
+                                        {
+                                            <option value="@v.VehicleID">@v.Display</option>
+                                        }
+                                    }
+                                </select>
+                            </div>
+
+                            <!-- RECEIVING METHOD -->
+                            <div class="mb-4">
+                                <label class="glass-label fw-bold mb-2">Receiving Method</label>
+                                <div class="p-3 rounded glass-input d-flex align-items-center radio-glass">
+                                    <input type="radio" name="receivingMethod" id="rbPickup" value="Pickup" checked onchange="toggleMethod()" />
+                                    <label for="rbPickup">&nbsp;Pickup</label>
+                                    <input type="radio" name="receivingMethod" id="rbDelivery" value="Delivery" onchange="toggleMethod()" />
+                                    <label for="rbDelivery">&nbsp;Delivery</label>
+                                </div>
+                            </div>
+
+                            <!-- TID (delivery only) -->
+                            <div id="tidSection" class="mb-4 ps-3 py-2" style="display:none;border-left:3px solid #00d4ff;">
+                                <label class="glass-label fw-bold mb-2" style="color:#00d4ff !important;">Transaction ID (TID)</label>
+                                <input type="text" name="transactionId" class="form-control glass-input py-2" placeholder="11-digit TID" />
+                            </div>
+
+                            <!-- PHONE -->
+                            <div class="mb-4">
+                                <label class="glass-label fw-bold mb-2">Phone Number</label>
+                                <input type="text" name="phone" class="form-control glass-input py-2" placeholder="03xx-xxxxxxx" required />
+                            </div>
+
+                            <!-- DELIVERY ADDRESS (delivery only) -->
+                            <div id="addressSection" class="mb-5" style="display:none;">
+                                <label class="glass-label fw-bold mb-2">Delivery Address</label>
+                                <textarea name="deliveryAddress" class="form-control glass-input" rows="3" placeholder="Full address (for delivery only)"></textarea>
+                            </div>
+
+                            <button type="submit" id="submitBtn" class="btn btn-teal-glass w-100 py-3 shadow-sm">
+                                SUBMIT APPLICATION
+                            </button>
+
+                            <p id="submitHint" class="text-center mt-2" style="color:rgba(255,165,0,0.8);font-size:0.78rem;display:none;">
+                                ⚠️ Please wait for CNIC verification before submitting.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
+    <script>
+        // ── Delivery toggle ──────────────────────────────────────────
+        function toggleMethod() {
+            var isDelivery = document.getElementById('rbDelivery').checked;
+            document.getElementById('pickupInfo').style.display   = isDelivery ? 'none'  : 'block';
+            document.getElementById('deliveryInfo').style.display = isDelivery ? 'block' : 'none';
+            document.getElementById('tidSection').style.display   = isDelivery ? 'block' : 'none';
+            document.getElementById('addressSection').style.display = isDelivery ? 'block' : 'none';
+        }
+        window.onload = toggleMethod;
+
+        // ── OCR helpers ──────────────────────────────────────────────
+        var cnicVerified = false;
+
+        function showCnicStatus(type, icon, text) {
+            var box  = document.getElementById('cnicStatus');
+            var iEl  = document.getElementById('cnicStatusIcon');
+            var tEl  = document.getElementById('cnicStatusText');
+            box.className = 'ocr-status-box ' + type;
+            box.style.display = 'flex';
+            iEl.innerText = icon;
+            tEl.innerText = text;
+        }
+
+        function setProgress(pct) {
+            var bar = document.getElementById('cnicProgressBar');
+            var wrap = document.getElementById('cnicProgress');
+            wrap.style.display = 'block';
+            bar.style.width = pct + '%';
+            if (pct >= 100) setTimeout(function(){ wrap.style.display = 'none'; }, 600);
+        }
+
+        function isCNICValid(text) {
+            var t = text.toUpperCase();
+
+            // Hard pattern check: XXXXX-XXXXXXX-X  (most reliable signal)
+            var cnicPattern = /\d{5}[\s\-]\d{7}[\s\-]\d/;
+            if (cnicPattern.test(t)) return { valid: true, reason: "CNIC number pattern detected." };
+
+            // Keyword scoring
+            var keywords = [
+                "NATIONAL","IDENTITY","PAKISTAN","NADRA","CNIC",
+                "DATE OF BIRTH","FATHER","HUSBAND","GENDER","MALE","FEMALE",
+                "ISLAMIC REPUBLIC","CARD","NIC"
+            ];
+            var score = 0;
+            keywords.forEach(function(k){ if (t.indexOf(k) >= 0) score++; });
+
+            if (score >= 2) return { valid: true,  reason: "Identity document keywords detected." };
+            if (score === 1) return { valid: false, reason: "Partial match — upload a clearer CNIC image." };
+            return { valid: false, reason: "Could not verify as a CNIC. Please upload your actual CNIC front." };
+        }
+
+        async function validateCNIC(input) {
+            if (!input.files || !input.files[0]) return;
+
+            var file = input.files[0];
+
+            // Show preview
+            var preview = document.getElementById('cnicPreview');
+            preview.src = URL.createObjectURL(file);
+            preview.style.display = 'block';
+
+            // Lock submit while scanning
+            cnicVerified = false;
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('submitHint').style.display = 'block';
+
+            showCnicStatus('ocr-scanning', '🔍', 'Scanning CNIC document... please wait.');
+            setProgress(10);
+
+            try {
+                var result = await Tesseract.recognize(file, 'eng', {
+                    logger: function(m) {
+                        if (m.status === 'recognizing text') {
+                            setProgress(Math.round(10 + m.progress * 85));
+                        }
+                    }
+                });
+
+                setProgress(100);
+                var extractedText = result.data.text || '';
+                var check = isCNICValid(extractedText);
+
+                if (check.valid) {
+                    showCnicStatus('ocr-valid', '✅', 'CNIC Verified — ' + check.reason);
+                    cnicVerified = true;
+                    document.getElementById('submitBtn').disabled = false;
+                    document.getElementById('submitHint').style.display = 'none';
+                } else {
+                    showCnicStatus('ocr-invalid', '❌', check.reason);
+                    cnicVerified = false;
+                    document.getElementById('submitBtn').disabled = true;
+                    document.getElementById('submitHint').style.display = 'block';
+                    document.getElementById('submitHint').innerText = '⚠️ ' + check.reason;
+                }
+
+            } catch (err) {
+                setProgress(100);
+                // If OCR fails (network, etc.) allow submission with a warning
+                showCnicStatus('ocr-invalid', '⚠️', 'Could not scan document. Proceeding — admin will verify manually.');
+                cnicVerified = true;
+                document.getElementById('submitBtn').disabled = false;
+                document.getElementById('submitHint').style.display = 'none';
+            }
+        }
+    </script>
+}
