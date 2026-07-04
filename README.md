@@ -47,6 +47,7 @@ With this system, users can:
 * Displays the latest news and announcements.
 * Shows user notifications (e.g., application approvals, complaints).
 * Features a custom AI Chatbot designed specifically for M-Tag application assistance.
+* A looping background video is playing continuously on the home page.
 <p align="center">
   <img src="./screen shots mtag/Screenshot 2026-07-02 041129.png" width="700">
 </p>
@@ -60,6 +61,7 @@ With this system, users can:
 ### 📊 User Dashboard
 * Central hub for users.
 * Displays all vehicles registered or applied for an M-Tag.
+* Users can also access trip calculator and multiple quick tools directly from the dashboard.
 
 <p align="center">
   <img src="./screen shots mtag/Screenshot 2026-07-02 040843.png" width="700">
@@ -88,7 +90,7 @@ With this system, users can:
 </p>
 
 ### 💳 Recharge Wallet
-* Allows users to conveniently recharge their M-Tag wallet balance online through the app.
+* A simulated M-Tag recharge option is available in the application.
 
 <p align="center">
   <img src="./screen shots mtag/Screenshot 2026-07-02 041919.png" width="700">
